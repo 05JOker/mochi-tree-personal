@@ -16,9 +16,13 @@
       --mochi-amber: #ec9e38;
       --mochi-jade: #65c47b;
       --mochi-cream: #efe0c2;
-      --glass-bg: rgba(18, 19, 28, 0.56);
-      --glass-border: rgba(255, 248, 228, 0.16);
-      --glass-highlight: rgba(255, 255, 255, 0.20);
+      --accent-primary: #ffdf7d;
+      --accent-secondary: #6ee7b7;
+      --accent-tertiary: #f46d85;
+      --accent-glow: rgba(255, 223, 125, 0.46);
+      --glass-bg: linear-gradient(145deg, rgba(24, 26, 38, 0.62) 0%, rgba(12, 14, 22, 0.52) 100%);
+      --glass-border: rgba(255, 250, 240, 0.19);
+      --glass-highlight: rgba(255, 255, 255, 0.30);
     }
 
     * {
@@ -65,8 +69,9 @@
       pointer-events: none;
       z-index: 2;
       background:
-        radial-gradient(ellipse 68% 60% at 50% 45%, rgba(248, 206, 70, 0.04) 0%, transparent 65%),
-        radial-gradient(ellipse 92% 88% at 50% 50%, transparent 54%, rgba(6, 8, 16, 0.56) 100%);
+        radial-gradient(ellipse 64% 56% at 50% 44%, rgba(255, 223, 125, 0.055) 0%, transparent 66%),
+        radial-gradient(ellipse 94% 90% at 50% 50%, transparent 52%, rgba(4, 6, 14, 0.62) 100%);
+      transition: background 0.8s var(--ease-silk);
     }
 
     #overlayFxCanvas {
@@ -105,16 +110,140 @@
     #topRightIcons,
     #dispenserDock,
     #spatialControlDock,
+    #couturePaletteDock,
     #hearthPartyHud {
-      transition: opacity 0.75s var(--ease-silk), transform 0.55s var(--ease-apple);
+      transition: opacity 0.75s var(--ease-silk), transform 0.55s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
     }
 
     body.zen-idle #installationIsland:not(:hover),
     body.zen-idle #topRightIcons:not(:hover),
     body.zen-idle #dispenserDock:not(:hover),
     body.zen-idle #spatialControlDock:not(:hover),
+    body.zen-idle #couturePaletteDock:not(:hover),
     body.zen-idle #hearthPartyHud:not(:hover) {
-      opacity: 0.38;
+      opacity: 0.36;
+    }
+
+    /* Apple visionOS Floating Micro-HUD Caption Pill */
+    #appleHudTooltip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 48;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(16, 18, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      color: rgba(255, 252, 244, 0.95);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-50%, 4px, 0) scale(0.94);
+      transition: opacity 0.22s var(--ease-apple), transform 0.26s var(--ease-spring);
+    }
+
+    #appleHudTooltip.visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    /* Left-Center Floating Haute-Couture Color Symphony Dock */
+    #couturePaletteDock {
+      position: fixed;
+      left: clamp(14px, 2.2vw, 26px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 16;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 7px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0.5px var(--glass-highlight);
+      backdrop-filter: blur(36px) saturate(205%);
+      -webkit-backdrop-filter: blur(36px) saturate(205%);
+    }
+
+    .couture-orb-btn {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-apple), border-color 0.28s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36), inset 0 1px 2px rgba(255, 255, 255, 0.48);
+    }
+
+    .couture-orb-btn:hover {
+      transform: scale(1.18);
+      border-color: rgba(255, 255, 255, 0.88);
+    }
+
+    .couture-orb-btn.active {
+      transform: scale(1.22);
+      border-color: #ffffff;
+      box-shadow:
+        0 0 0 2px rgba(12, 14, 22, 0.92),
+        0 0 0 3.5px var(--accent-primary),
+        0 0 18px var(--accent-glow);
+    }
+
+    .couture-dock-sep {
+      width: 14px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 2px 0;
+    }
+
+    #autoSymphonyBtn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: conic-gradient(from 45deg, #ffdf7d, #6ee7b7, #6ee2ff, #b37aff, #ff6ea8, #ffdf7d);
+      color: #10121a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.34s var(--ease-spring), box-shadow 0.34s var(--ease-apple);
+    }
+
+    #autoSymphonyBtn svg {
+      width: 13px;
+      height: 13px;
+      stroke: #11131c;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    #autoSymphonyBtn:hover {
+      transform: scale(1.14) rotate(24deg);
+    }
+
+    #autoSymphonyBtn.active {
+      animation: prismaticSpin 6s linear infinite;
+      box-shadow: 0 0 0 2px #10121c, 0 0 0 3.5px #ffffff, 0 0 20px rgba(255, 223, 125, 0.65);
+    }
+
+    @keyframes prismaticSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     /* =========================================================================
@@ -1235,6 +1364,10 @@
         width: 32px;
         height: 32px;
       }
+      #couturePaletteDock {
+        left: 10px;
+        transform: translateY(-46%) scale(0.88);
+      }
       #dispenserDock {
         right: 10px;
         transform: translateY(-46%) scale(0.88);
@@ -1264,8 +1397,23 @@
     <img id="sp-hood" alt="" src="data:image/webp;base64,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" />
   </div>
 
-  <!-- Wordless Ambient Feedback Aura -->
+  <!-- Wordless Ambient Feedback Aura & Apple Vision Micro-HUD Tooltip -->
   <div id="spatialToast" aria-hidden="true"></div>
+  <div id="appleHudTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Left-Edge Haute-Couture Color Symphony Selector -->
+  <aside id="couturePaletteDock" aria-label="Haute Color Palettes">
+    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="皇家祖母绿 · Imperial Emerald" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #fff4d2 0%, #ffdf7d 34%, #149968 72%, #e63b60 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="棱镜极光 · Vision Prismatic" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #6ee2ff 32%, #a366ff 68%, #ff63a5 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="绯红鎏金 · Cartier Rouge" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #fff3df 0%, #fbd271 35%, #e63958 72%, #611126 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="冰晶粉钻 · Sakura Rosé" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffa8cb 38%, #b598ff 74%, #c7527e 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="冰川青金 · Nordic Celadon" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #f2fbff 0%, #52e5c7 38%, #168aad 74%, #0c3b66 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="京都金箔 · Kyoto Kinpaku" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #fff5e0 0%, #ffe57f 35%, #e65c35 72%, #4eb86b 100%);"></button>
+    <span class="couture-dock-sep" aria-hidden="true"></span>
+    <button type="button" id="autoSymphonyBtn" data-tip="流光交响 · Auto Color Symphony" aria-label="Auto Color Symphony">
+      <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
+    </button>
+  </aside>
 
   <!-- Top-Left Pure-Icon VisionOS Dynamic Island -->
   <header id="installationIsland" aria-label="Stage Controls">
@@ -1427,12 +1575,18 @@
       <input id="wiggleSlider" type="range" min="10" max="100" value="72" class="apple-slider" aria-label="Tempo" />
     </div>
 
+    <div class="slider-icon-row">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 14.6 9.4 22 12 14.6 14.6 12 22 9.4 14.6 2 12 9.4 9.4 12 2"/></svg>
+      <input id="shimmerSlider" type="range" min="20" max="100" value="86" class="apple-slider" aria-label="Prismatic Brilliance" />
+    </div>
+
     <div class="aurora-swatch-row">
-      <button type="button" class="aurora-swatch-btn active" data-aurora="0" aria-label="Aurora 1" style="background: linear-gradient(135deg, #161829, #f8ce46);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="1" aria-label="Aurora 2" style="background: linear-gradient(135deg, #0b2628, #65c47b);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="2" aria-label="Aurora 3" style="background: linear-gradient(135deg, #2b182c, #f29cb0);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="3" aria-label="Aurora 4" style="background: linear-gradient(135deg, #0b1b36, #74ccff);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="4" aria-label="Aurora 5" style="background: linear-gradient(135deg, #261b12, #ec9e38);"></button>
+      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="皇家祖母绿" aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #0b5d42, #ffdf7d, #e63b60);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="棱镜极光" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1ec8b6, #a366ff, #ff63a5);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="绯红鎏金" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #8c1836, #e63958, #fbd271);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="冰晶粉钻" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #c7527e, #ffa8cb, #b598ff);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="冰川青金" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #0c3b66, #52e5c7, #ffe699);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="京都金箔" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #e65c35, #ffe57f, #4eb86b);"></button>
     </div>
 
     <div class="weather-pill-grid">
@@ -1973,13 +2127,70 @@
         { dist: 5.9,  camY: 4.05, lookY: 3.95 }
       ];
 
-      const AURORA_THEMES = [
-        { top: [0.04, 0.05, 0.11], mid: [0.10, 0.10, 0.20], a1: [0.98, 0.81, 0.28], a2: [0.40, 0.77, 0.48] },
-        { top: [0.03, 0.09, 0.13], mid: [0.06, 0.17, 0.21], a1: [0.25, 0.90, 0.62], a2: [0.36, 0.72, 1.00] },
-        { top: [0.10, 0.06, 0.14], mid: [0.20, 0.11, 0.22], a1: [0.96, 0.62, 0.74], a2: [0.98, 0.84, 0.48] },
-        { top: [0.03, 0.07, 0.17], mid: [0.07, 0.15, 0.30], a1: [0.42, 0.82, 1.00], a2: [0.68, 0.58, 1.00] },
-        { top: [0.09, 0.07, 0.05], mid: [0.18, 0.13, 0.09], a1: [0.98, 0.80, 0.38], a2: [0.94, 0.56, 0.24] }
+      const HAUTE_PALETTES = [
+        {
+          name: 'Imperial Emerald & Champagne',
+          skyTop: '#040712', skyMid: '#0a1824', auroraA: '#ffdf7d', auroraB: '#2ce09b', auroraC: '#f46d85',
+          foliage: ['#074733', '#159e6c', '#72ebba', '#ffe082', '#f2647d', '#fff7eb'],
+          ribbons: ['#ffe082', '#6ee7b7', '#f4937a'],
+          jewels: ['#e63958', '#ffdf7d', '#18b87a', '#f59b82', '#5294ff', '#fff7eb'],
+          lakeGlow: '#ffdf7d', lakeSecondary: '#2ce09b', starCore: '#fff6c4', starEmissive: '#ffcf54',
+          uiAccent: '#ffdf7d', uiSecondary: '#6ee7b7', uiTertiary: '#f46d85',
+          swatches: ['#0B5D42', '#18A873', '#FFDF7D', '#E63958', '#FFF6EA']
+        },
+        {
+          name: 'VisionOS Prismatic Aurora',
+          skyTop: '#05061a', skyMid: '#121538', auroraA: '#29f0d4', auroraB: '#a366ff', auroraC: '#ff63a5',
+          foliage: ['#162c70', '#1cc9b8', '#6ee2ff', '#b37aff', '#ff6ea8', '#fff0b3'],
+          ribbons: ['#6ee2ff', '#c084fc', '#ff7ab6'],
+          jewels: ['#38bdf8', '#c084fc', '#ff6ea8', '#2dd4bf', '#fde047', '#f8fafc'],
+          lakeGlow: '#5eead4', lakeSecondary: '#c084fc', starCore: '#f0f9ff', starEmissive: '#818cf8',
+          uiAccent: '#6ee2ff', uiSecondary: '#c084fc', uiTertiary: '#ff6ea8',
+          swatches: ['#162C70', '#29F0D4', '#A366FF', '#FF63A5', '#FFF0B3']
+        },
+        {
+          name: 'Cartier Rouge & Antique Gold',
+          skyTop: '#10050b', skyMid: '#230c18', auroraA: '#fbd271', auroraB: '#e63956', auroraC: '#f08c4b',
+          foliage: ['#0f4733', '#8c1836', '#e63958', '#fbd271', '#f49368', '#fff3df'],
+          ribbons: ['#fbd271', '#ff5c77', '#f4a261'],
+          jewels: ['#d91e41', '#fbd271', '#f49368', '#9e1938', '#fff3df', '#19875c'],
+          lakeGlow: '#fbd271', lakeSecondary: '#e63958', starCore: '#fff3cc', starEmissive: '#f5b841',
+          uiAccent: '#fbd271', uiSecondary: '#ff6b85', uiTertiary: '#f49368',
+          swatches: ['#611126', '#E63958', '#FBD271', '#F49368', '#0F4733']
+        },
+        {
+          name: 'Sakura Rosé & Frosted Diamond',
+          skyTop: '#0f091a', skyMid: '#211532', auroraA: '#ffa8cb', auroraB: '#b598ff', auroraC: '#ffe299',
+          foliage: ['#3b2357', '#c7527e', '#ffa8cb', '#b598ff', '#ffe299', '#ffffff'],
+          ribbons: ['#ffc2dc', '#c4b5fd', '#ffe8a3'],
+          jewels: ['#f472b6', '#c084fc', '#fde68a', '#fda4af', '#ffffff', '#6ee7b7'],
+          lakeGlow: '#ffa8cb', lakeSecondary: '#b598ff', starCore: '#fff5fa', starEmissive: '#f9a8d4',
+          uiAccent: '#ffb3d1', uiSecondary: '#c4b5fd', uiTertiary: '#ffe299',
+          swatches: ['#3B2357', '#C7527E', '#FFA8CB', '#B598FF', '#FFFFFF']
+        },
+        {
+          name: 'Nordic Glacier & Celadon',
+          skyTop: '#030c1a', skyMid: '#0b213b', auroraA: '#52e5c7', auroraB: '#5ec8ff', auroraC: '#ffe89e',
+          foliage: ['#0c3b66', '#168aad', '#52e5c7', '#8ce0ff', '#ffe699', '#f2fbff'],
+          ribbons: ['#7dd3fc', '#5eead4', '#fde68a'],
+          jewels: ['#38bdf8', '#2dd4bf', '#e0f2fe', '#818cf8', '#fde68a', '#0284c7'],
+          lakeGlow: '#52e5c7', lakeSecondary: '#5ec8ff', starCore: '#f0f9ff', starEmissive: '#5eead4',
+          uiAccent: '#5eead4', uiSecondary: '#7dd3fc', uiTertiary: '#ffe699',
+          swatches: ['#0C3B66', '#168AAD', '#52E5C7', '#8CE0FF', '#FFE699']
+        },
+        {
+          name: 'Kyoto Sunset & Kinpaku',
+          skyTop: '#100906', skyMid: '#24150e', auroraA: '#ffe57f', auroraB: '#e65c35', auroraC: '#56b86c',
+          foliage: ['#1b4d30', '#56b86c', '#e65c35', '#f7a738', '#ffe57f', '#fff5e0'],
+          ribbons: ['#ffe57f', '#fb923c', '#6ee7b7'],
+          jewels: ['#ea580c', '#facc15', '#4ade80', '#f43f5e', '#fffbeb', '#c2410c'],
+          lakeGlow: '#fbbf24', lakeSecondary: '#e65c35', starCore: '#fff7d6', starEmissive: '#f59e0b',
+          uiAccent: '#ffe57f', uiSecondary: '#fb923c', uiTertiary: '#56b86c',
+          swatches: ['#1B4D30', '#56B86C', '#E65C35', '#F7A738', '#FFE57F']
+        }
       ];
+
+      const AURORA_THEMES = HAUTE_PALETTES;
 
       const state = {
         spatialMode: 'tree',
@@ -2027,6 +2238,9 @@
         globeAlpha: 0,
         auroraIdx: 0,
         auroraBoost: 0,
+        shimmerIntensity: 0.86,
+        autoSymphony: false,
+        symphonyClock: 0,
 
         autoConcert: false,
         concertTimer: null,
@@ -2077,10 +2291,24 @@
       mirrorGroup.position.y = 0.0;
       worldPivot.add(mirrorGroup);
 
-      scene.add(new THREE.HemisphereLight(0xfff7e8, 0x1a1e36, 0.95));
-      const keyLight = new THREE.DirectionalLight(0xfff4d8, 1.25);
-      keyLight.position.set(5.5, 9.5, 7.5);
+      const hemiLight = new THREE.HemisphereLight(0xfff8ee, 0x181e38, 1.05);
+      scene.add(hemiLight);
+      const keyLight = new THREE.DirectionalLight(0xfff4de, 1.38);
+      keyLight.position.set(5.8, 10.2, 7.8);
       scene.add(keyLight);
+
+      // Studio Rim & Inner Tree Warmth Point Lights for Rich Jewel Speculars
+      const rimLightLeft = new THREE.PointLight(0x6ee7b7, 1.15, 22);
+      rimLightLeft.position.set(-6.5, 5.2, -4.5);
+      scene.add(rimLightLeft);
+
+      const rimLightRight = new THREE.PointLight(0xf46d85, 1.05, 22);
+      rimLightRight.position.set(6.2, 4.4, -3.8);
+      scene.add(rimLightRight);
+
+      const coreTreeLight = new THREE.PointLight(0xffdf7d, 1.45, 11);
+      coreTreeLight.position.set(0, 3.4, 0);
+      treeGroup.add(coreTreeLight);
 
       function makeGlowTexture(innerRgba, midRgba) {
         const c = document.createElement('canvas');
@@ -2089,7 +2317,7 @@
         const g = c.getContext('2d');
         const grad = g.createRadialGradient(64, 64, 2, 64, 64, 64);
         grad.addColorStop(0, innerRgba);
-        grad.addColorStop(0.38, midRgba);
+        grad.addColorStop(0.36, midRgba);
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = grad;
         g.fillRect(0, 0, 128, 128);
@@ -2098,20 +2326,24 @@
         return tex;
       }
 
-      const warmGlowTex = makeGlowTexture('rgba(255,250,220,1)', 'rgba(248,206,70,0.44)');
-      const jadeGlowTex = makeGlowTexture('rgba(235,255,240,1)', 'rgba(101,196,123,0.40)');
+      const warmGlowTex = makeGlowTexture('rgba(255,252,232,1)', 'rgba(255,223,125,0.46)');
+      const jadeGlowTex = makeGlowTexture('rgba(235,255,245,1)', 'rgba(110,231,183,0.42)');
+      const roseGlowTex = makeGlowTexture('rgba(255,240,246,1)', 'rgba(244,109,133,0.42)');
+
+      const initPal = HAUTE_PALETTES[0];
 
       const skyUniforms = {
         uTime: { value: 0 },
-        uTopColor: { value: new THREE.Color(...AURORA_THEMES[0].top) },
-        uMidColor: { value: new THREE.Color(...AURORA_THEMES[0].mid) },
-        uAuroraA: { value: new THREE.Color(...AURORA_THEMES[0].a1) },
-        uAuroraB: { value: new THREE.Color(...AURORA_THEMES[0].a2) },
+        uTopColor: { value: new THREE.Color(initPal.skyTop) },
+        uMidColor: { value: new THREE.Color(initPal.skyMid) },
+        uAuroraA: { value: new THREE.Color(initPal.auroraA) },
+        uAuroraB: { value: new THREE.Color(initPal.auroraB) },
+        uAuroraC: { value: new THREE.Color(initPal.auroraC) },
         uBoost: { value: 0 }
       };
 
       const skyDome = new THREE.Mesh(
-        new THREE.SphereGeometry(62, 40, 28),
+        new THREE.SphereGeometry(62, 48, 32),
         new THREE.ShaderMaterial({
           side: THREE.BackSide,
           depthWrite: false,
@@ -2130,17 +2362,33 @@
             uniform vec3 uMidColor;
             uniform vec3 uAuroraA;
             uniform vec3 uAuroraB;
+            uniform vec3 uAuroraC;
             uniform float uBoost;
             varying vec3 vWorldPos;
             void main() {
               vec3 dir = normalize(vWorldPos);
               float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-              vec3 col = mix(uMidColor, uTopColor, smoothstep(0.45, 0.96, h));
-              float wave1 = sin(dir.x * 4.2 + uTime * 0.32 + sin(dir.z * 3.1)) * 0.5 + 0.5;
-              float wave2 = sin(dir.x * 7.5 - uTime * 0.22 + dir.z * 4.0) * 0.5 + 0.5;
-              float band = smoothstep(0.06, 0.36, dir.y) * (1.0 - smoothstep(0.42, 0.82, dir.y));
-              float curtain = pow(wave1 * wave2, 1.6) * band * (0.42 + uBoost * 0.55);
-              col += mix(uAuroraA, uAuroraB, wave2) * curtain;
+              vec3 col = mix(uMidColor, uTopColor, smoothstep(0.42, 0.95, h));
+
+              // Multi-curtain Silk Aurora Borealis
+              float w1 = sin(dir.x * 3.8 + uTime * 0.28 + sin(dir.z * 2.9 + uTime * 0.14)) * 0.5 + 0.5;
+              float w2 = sin(dir.x * 6.9 - uTime * 0.21 + dir.z * 3.7) * 0.5 + 0.5;
+              float w3 = cos(dir.z * 5.2 + uTime * 0.19 - dir.x * 2.4) * 0.5 + 0.5;
+
+              float band1 = smoothstep(0.03, 0.32, dir.y) * (1.0 - smoothstep(0.38, 0.80, dir.y));
+              float band2 = smoothstep(0.14, 0.48, dir.y) * (1.0 - smoothstep(0.52, 0.90, dir.y));
+
+              float curtain1 = pow(w1 * w2, 1.55) * band1 * (0.44 + uBoost * 0.58);
+              float curtain2 = pow(w2 * w3, 1.85) * band2 * (0.30 + uBoost * 0.45);
+
+              vec3 aurCol1 = mix(uAuroraA, uAuroraB, w2);
+              vec3 aurCol2 = mix(uAuroraB, uAuroraC, w3);
+              col += aurCol1 * curtain1 + aurCol2 * curtain2;
+
+              // Subtle horizon atmospheric bloom
+              float horizonGlow = exp(-pow(abs(dir.y - 0.04) * 6.5, 2.0)) * 0.14;
+              col += mix(uAuroraA, uAuroraC, 0.5) * horizonGlow;
+
               gl_FragColor = vec4(col, 1.0);
             }
           `
@@ -2148,7 +2396,7 @@
       );
       scene.add(skyDome);
 
-      // Obsidian Frozen Mirror Lake with 5 Expanding Ripples
+      // Obsidian Frozen Mirror Lake with Dual-Chromatic Caustics & 5 Expanding Ripples
       const MAX_RIPPLES = 5;
       const rippleCenters = Array.from({ length: MAX_RIPPLES }, () => new THREE.Vector2(0, 0));
       const rippleTimes = new Float32Array([-99, -99, -99, -99, -99]);
@@ -2157,11 +2405,13 @@
       const iceUniforms = {
         uTime: { value: 0 },
         uRippleCenters: { value: rippleCenters },
-        uRippleTimes: { value: rippleTimes }
+        uRippleTimes: { value: rippleTimes },
+        uLakeGlowA: { value: new THREE.Color(initPal.lakeGlow) },
+        uLakeGlowB: { value: new THREE.Color(initPal.lakeSecondary) }
       };
 
       const iceMirror = new THREE.Mesh(
-        new THREE.CircleGeometry(28, 72),
+        new THREE.CircleGeometry(28, 84),
         new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
@@ -2178,25 +2428,33 @@
             uniform float uTime;
             uniform vec2 uRippleCenters[5];
             uniform float uRippleTimes[5];
+            uniform vec3 uLakeGlowA;
+            uniform vec3 uLakeGlowB;
             varying vec2 vWorldXZ;
             void main() {
               float r = length(vWorldXZ);
-              float edgeFade = 1.0 - smoothstep(10.0, 26.0, r);
-              vec3 baseCol = vec3(0.045, 0.06, 0.11);
-              float glow = exp(-r * r * 0.055) * 0.22;
+              float edgeFade = 1.0 - smoothstep(10.5, 26.5, r);
+              vec3 baseCol = vec3(0.035, 0.048, 0.095);
+
+              float angle = atan(vWorldXZ.y, vWorldXZ.x);
+              float caustic = sin(angle * 8.0 + uTime * 0.45) * sin(r * 2.2 - uTime * 0.6) * 0.5 + 0.5;
+              float centerPool = exp(-r * r * 0.065) * 0.28;
+              float outerPool = exp(-r * r * 0.018) * 0.11 * caustic;
+
               vec3 ringSum = vec3(0.0);
               for (int i = 0; i < 5; i++) {
                 float age = uTime - uRippleTimes[i];
-                if (age > 0.0 && age < 4.5) {
+                if (age > 0.0 && age < 4.6) {
                   float d = length(vWorldXZ - uRippleCenters[i]);
                   float radius = age * 2.55;
-                  float band = exp(-pow((d - radius) * 3.4, 2.0)) * (1.0 - age / 4.5);
-                  ringSum += vec3(0.97, 0.81, 0.28) * band * 0.56;
+                  float band = exp(-pow((d - radius) * 3.5, 2.0)) * (1.0 - age / 4.6);
+                  ringSum += mix(uLakeGlowA, uLakeGlowB, clamp(age * 0.3, 0.0, 1.0)) * band * 0.62;
                 }
               }
-              vec3 col = baseCol + vec3(0.97, 0.81, 0.28) * glow + ringSum;
-              float alpha = (0.78 + length(ringSum) * 0.35) * edgeFade;
-              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
+
+              vec3 col = baseCol + uLakeGlowA * centerPool + uLakeGlowB * outerPool + ringSum;
+              float alpha = (0.76 + length(ringSum) * 0.35) * edgeFade;
+              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.93));
             }
           `
         })
@@ -2217,14 +2475,89 @@
         return new THREE.Vector3(Math.sin(theta) * r, y, Math.cos(theta) * r);
       }
 
-      const FOLIAGE_COUNT = 17500;
+      // Sculpted Museum Pedestal & Subsurface Luminous Core Trunk
+      const pedestalGroup = new THREE.Group();
+      treeGroup.add(pedestalGroup);
+
+      const plinthMat = new THREE.MeshStandardMaterial({
+        color: 0x121521,
+        metalness: 0.72,
+        roughness: 0.24
+      });
+      const brassTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xffdf7d,
+        emissive: 0xd99b26,
+        emissiveIntensity: 0.28,
+        metalness: 0.88,
+        roughness: 0.18
+      });
+
+      const baseDiscOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.78, 0.08, 64), plinthMat);
+      baseDiscOuter.position.y = 0.04;
+      pedestalGroup.add(baseDiscOuter);
+
+      const baseDiscInner = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.26, 0.11, 64), plinthMat);
+      baseDiscInner.position.y = 0.11;
+      pedestalGroup.add(baseDiscInner);
+
+      const trimRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.63, 0.016, 12, 72), brassTrimMat);
+      trimRing1.rotation.x = Math.PI * 0.5;
+      trimRing1.position.y = 0.082;
+      pedestalGroup.add(trimRing1);
+
+      const trimRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.13, 0.018, 12, 64), brassTrimMat);
+      trimRing2.rotation.x = Math.PI * 0.5;
+      trimRing2.position.y = 0.168;
+      pedestalGroup.add(trimRing2);
+
+      const trunkMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.26, TREE_HEIGHT * 0.88, 16),
+        new THREE.MeshStandardMaterial({
+          color: 0x3b281c,
+          emissive: 0x5c3818,
+          emissiveIntensity: 0.25,
+          roughness: 0.65,
+          metalness: 0.25
+        })
+      );
+      trunkMesh.position.y = TREE_BASE_Y + TREE_HEIGHT * 0.44;
+      pedestalGroup.add(trunkMesh);
+
+      // Warm Subsurface Heart-Glow Sprites along the Spine of the Tree
+      const coreGlowSprites = [];
+      for (let k = 0; k < 7; k++) {
+        const hk = 0.08 + (k / 6) * 0.78;
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: k % 2 === 0 ? warmGlowTex : roseGlowTex,
+          color: new THREE.Color(initPal.foliage[k % 2 === 0 ? 3 : 4]),
+          transparent: true,
+          opacity: 0.26 * (1.0 - hk * 0.42),
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        const radScale = lerp(3.4, 1.15, hk);
+        sp.position.set(0, TREE_BASE_Y + hk * TREE_HEIGHT, 0);
+        sp.scale.set(radScale, radScale * 0.85, 1);
+        treeGroup.add(sp);
+        coreGlowSprites.push(sp);
+      }
+
+      // 26,500 Volumetric Sculpted Pine Boughs & Prismatic Starburst Bokeh
+      const FOLIAGE_COUNT = 26500;
       const foliageUniforms = {
         uTime: { value: 0 },
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
         uHeart: { value: 0 },
         uScatter: { value: 0 },
         uNebula: { value: 0 },
-        uVortex: { value: 0 }
+        uVortex: { value: 0 },
+        uShimmer: { value: 0.86 },
+        uPal0: { value: new THREE.Color(initPal.foliage[0]) },
+        uPal1: { value: new THREE.Color(initPal.foliage[1]) },
+        uPal2: { value: new THREE.Color(initPal.foliage[2]) },
+        uPal3: { value: new THREE.Color(initPal.foliage[3]) },
+        uPal4: { value: new THREE.Color(initPal.foliage[4]) },
+        uPal5: { value: new THREE.Color(initPal.foliage[5]) }
       };
 
       function buildFoliageSystem(isReflection = false) {
@@ -2234,27 +2567,43 @@
         const scatterPos = new Float32Array(FOLIAGE_COUNT * 3);
         const nebulaPos = new Float32Array(FOLIAGE_COUNT * 3);
         const vortexPos = new Float32Array(FOLIAGE_COUNT * 3);
-        const colors = new Float32Array(FOLIAGE_COUNT * 3);
+        const roles = new Float32Array(FOLIAGE_COUNT);
+        const tints = new Float32Array(FOLIAGE_COUNT);
         const sizes = new Float32Array(FOLIAGE_COUNT);
         const seeds = new Float32Array(FOLIAGE_COUNT);
 
-        const cEmerald = new THREE.Color(0x168759);
-        const cPine = new THREE.Color(0x0c5237);
-        const cGold = new THREE.Color(0xf8ce46);
-        const cJade = new THREE.Color(0x65c47b);
-        const cCream = new THREE.Color(0xefe0c2);
+        const TIERS = 12;
 
         for (let i = 0; i < FOLIAGE_COUNT; i++) {
           const i3 = i * 3;
-          const h = Math.pow(Math.random(), 0.78);
-          const coneR = TREE_BASE_RADIUS * Math.pow(1.0 - h, 0.88);
-          const branchLayer = Math.sin(h * 26.0 * Math.PI) * 0.12 + 0.92;
-          const radialFill = Math.pow(Math.random(), 0.42) * coneR * branchLayer;
-          const ang = Math.random() * Math.PI * 2;
+          // Stratified vertical distribution with sculpted conical pine whorls
+          const rawH = Math.pow(Math.random(), 0.80);
+          const tierFloat = rawH * TIERS;
+          const tierIdx = Math.floor(tierFloat);
+          const tierFrac = tierFloat - tierIdx;
 
-          treePos[i3]     = Math.cos(ang) * radialFill;
-          treePos[i3 + 1] = TREE_BASE_Y + h * TREE_HEIGHT;
-          treePos[i3 + 2] = Math.sin(ang) * radialFill;
+          const h = clamp((tierIdx + Math.pow(tierFrac, 0.72)) / TIERS, 0.005, 0.995);
+          const coneR = TREE_BASE_RADIUS * Math.pow(1.0 - h, 0.86);
+
+          // Azimuthal pine bough lobes (more boughs near bottom, fewer near crown)
+          const numLobes = Math.max(5, Math.round(13 - h * 7));
+          const ang = Math.random() * Math.PI * 2;
+          const tierPhase = tierIdx * 1.15;
+          const lobeWave = 0.80 + 0.24 * Math.cos(ang * numLobes + tierPhase);
+          const tierSkirt = 1.08 - 0.30 * tierFrac;
+
+          // Bias needles toward rich outer bough volume while keeping warm inner density
+          const radialRatio = Math.pow(Math.random(), 0.44);
+          const isAuraDust = i % 19 === 0;
+          const rDist = coneR * lobeWave * tierSkirt * (isAuraDust ? (1.02 + Math.random() * 0.16) : radialRatio);
+
+          // Natural gravity droop at bough tips + slight upward curl at very tip
+          const droop = -Math.pow(radialRatio, 1.85) * 0.22 * (1.0 - h * 0.55) + Math.pow(radialRatio, 4.0) * 0.06;
+          const yPos = Math.max(0.14, TREE_BASE_Y + h * TREE_HEIGHT + droop);
+
+          treePos[i3]     = Math.cos(ang) * rDist;
+          treePos[i3 + 1] = yPos;
+          treePos[i3 + 2] = Math.sin(ang) * rDist;
 
           const ht = Math.random() * Math.PI * 2;
           const hr = 0.72 + Math.random() * 0.34;
@@ -2286,19 +2635,31 @@
           vortexPos[i3 + 1] = 3.75 + vz * 0.34 + (Math.random() - 0.5) * 0.22;
           vortexPos[i3 + 2] = vz * 0.94;
 
+          // Assign rich multi-layered color role (0..5) based on radial depth & artistic distribution
           const roll = Math.random();
-          let col;
-          if (roll < 0.50) col = cEmerald;
-          else if (roll < 0.76) col = cPine;
-          else if (roll < 0.89) col = cGold;
-          else if (roll < 0.96) col = cJade;
-          else col = cCream;
+          let role = 1.0;
+          if (isAuraDust) {
+            role = roll < 0.45 ? 5.0 : (roll < 0.78 ? 3.0 : 4.0); // Starburst diamond glints!
+          } else if (radialRatio < 0.44) {
+            role = roll < 0.72 ? 0.0 : 3.0; // Deep inner bough shadow + warm core gold
+          } else if (radialRatio < 0.82) {
+            if (roll < 0.54) role = 1.0;      // Primary emerald/couture mid-tone
+            else if (roll < 0.76) role = 0.0; // Rich foliage depth
+            else if (roll < 0.90) role = 3.0; // Champagne fairy light
+            else role = 4.0;                  // Haute jewel berry/rose/orchid accent
+          } else {
+            if (roll < 0.44) role = 2.0;      // Frosted celadon/glacier outer needle tip
+            else if (roll < 0.68) role = 1.0;
+            else if (roll < 0.84) role = 5.0; // Snow-kissed pearl rime tip
+            else if (roll < 0.93) role = 3.0;
+            else role = 4.0;
+          }
 
-          colors[i3]     = col.r;
-          colors[i3 + 1] = col.g;
-          colors[i3 + 2] = col.b;
-
-          sizes[i] = roll > 0.76 ? (13 + Math.random() * 13) : (7.5 + Math.random() * 6.5);
+          roles[i] = role;
+          tints[i] = (Math.random() - 0.5) * 0.22;
+          sizes[i] = isAuraDust
+            ? (18 + Math.random() * 17)
+            : (role >= 3.0 ? (11.5 + Math.random() * 12.5) : (7.0 + Math.random() * 6.8));
           seeds[i] = Math.random() * 100;
         }
 
@@ -2307,7 +2668,8 @@
         geo.setAttribute('aScatter', new THREE.BufferAttribute(scatterPos, 3));
         geo.setAttribute('aNebula', new THREE.BufferAttribute(nebulaPos, 3));
         geo.setAttribute('aVortex', new THREE.BufferAttribute(vortexPos, 3));
-        geo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+        geo.setAttribute('aRole', new THREE.BufferAttribute(roles, 1));
+        geo.setAttribute('aTint', new THREE.BufferAttribute(tints, 1));
         geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
         geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
 
@@ -2323,15 +2685,34 @@
             uniform float uScatter;
             uniform float uNebula;
             uniform float uVortex;
+            uniform float uShimmer;
+            uniform vec3 uPal0;
+            uniform vec3 uPal1;
+            uniform vec3 uPal2;
+            uniform vec3 uPal3;
+            uniform vec3 uPal4;
+            uniform vec3 uPal5;
             attribute vec3 aHeart;
             attribute vec3 aScatter;
             attribute vec3 aNebula;
             attribute vec3 aVortex;
-            attribute vec3 aColor;
+            attribute float aRole;
+            attribute float aTint;
             attribute float aSize;
             attribute float aSeed;
             varying vec3 vCol;
             varying float vTwinkle;
+            varying float vStarMask;
+
+            vec3 getPaletteColor(float r) {
+              if (r < 0.5) return uPal0;
+              if (r < 1.5) return uPal1;
+              if (r < 2.5) return uPal2;
+              if (r < 3.5) return uPal3;
+              if (r < 4.5) return uPal4;
+              return uPal5;
+            }
+
             void main() {
               vec3 p = position;
               p = mix(p, aHeart, uHeart);
@@ -2342,24 +2723,50 @@
                 float beat = 1.0 + sin(uTime * 7.1) * 0.045 * uHeart;
                 p.xy = (p.xy - vec2(0.0, 3.9)) * beat + vec2(0.0, 3.9);
               }
-              p.x += sin(uTime * 1.2 + aSeed) * 0.025;
-              p.y += cos(uTime * 1.4 + aSeed * 1.3) * 0.022;
+
+              // Gentle organic pine-bough breathing + spiral shimmer wave
+              float spiralWave = sin(p.y * 2.2 - uTime * 2.1 + atan(p.x, p.z) * 2.0) * 0.5 + 0.5;
+              p.x += sin(uTime * 1.15 + aSeed) * 0.024;
+              p.y += cos(uTime * 1.35 + aSeed * 1.3) * 0.020;
+              p.z += cos(uTime * 1.05 + aSeed * 0.8) * 0.024;
+
               vec4 mv = modelViewMatrix * vec4(p, 1.0);
               gl_Position = projectionMatrix * mv;
-              float tw = 0.65 + 0.35 * sin(uTime * 2.8 + aSeed * 3.1);
-              vTwinkle = tw * ${isReflection ? '0.26' : '0.84'};
-              vCol = aColor;
-              gl_PointSize = aSize * uPixelRatio * (1.0 / max(1.2, -mv.z)) * (0.85 + 0.25 * tw);
+
+              vec3 baseC = getPaletteColor(aRole);
+              // Subtle micro-chromatic shift per needle for painterly richness
+              baseC += vec3(aTint * 0.16, aTint * 0.10, -aTint * 0.12);
+              baseC = mix(baseC, uPal5, spiralWave * 0.16 * uShimmer);
+
+              float twSpeed = aRole > 2.5 ? 3.8 : 2.2;
+              float tw = 0.58 + 0.42 * sin(uTime * twSpeed + aSeed * 3.7);
+              vTwinkle = tw * ${isReflection ? '0.24' : '0.86'} * (0.78 + 0.34 * uShimmer);
+              vCol = max(baseC, vec3(0.0));
+              vStarMask = (aRole > 4.5 || (aRole > 2.5 && mod(aSeed, 4.0) < 1.0)) ? 1.0 : 0.0;
+
+              float pulseSize = 0.82 + 0.32 * tw + spiralWave * 0.12 * uShimmer;
+              gl_PointSize = aSize * uPixelRatio * (1.0 / max(1.2, -mv.z)) * pulseSize;
             }
           `,
           fragmentShader: `
             varying vec3 vCol;
             varying float vTwinkle;
+            varying float vStarMask;
             void main() {
-              float d = length(gl_PointCoord - 0.5) * 2.0;
+              vec2 uv = gl_PointCoord - 0.5;
+              float d = length(uv) * 2.0;
               if (d > 1.0) discard;
-              float core = exp(-d * d * 3.6);
-              gl_FragColor = vec4(vCol * (1.06 + core * 0.32), core * vTwinkle);
+
+              float core = exp(-d * d * 4.2);
+              // Soft optical bokeh rim + 4-point diamond starlight cross for jewel/frost particles
+              float bokehRim = smoothstep(0.55, 0.82, d) * (1.0 - smoothstep(0.82, 1.0, d)) * 0.22;
+              float crossX = exp(-abs(uv.y) * 26.0) * exp(-abs(uv.x) * 4.5);
+              float crossY = exp(-abs(uv.x) * 26.0) * exp(-abs(uv.y) * 4.5);
+              float starShape = (crossX + crossY) * 0.68 * vStarMask;
+
+              float intensity = core + bokehRim + starShape;
+              vec3 finalCol = vCol * (1.05 + core * 0.45 + starShape * 0.55);
+              gl_FragColor = vec4(finalCol, clamp(intensity * vTwinkle, 0.0, 1.0));
             }
           `
         });
@@ -2370,66 +2777,223 @@
       treeGroup.add(buildFoliageSystem(false));
       mirrorGroup.add(buildFoliageSystem(true));
 
-      function createGarlandRibbon(phaseOffset, colorHex) {
+      // 156 Sculpted 3D Haute-Couture Jewel, Murano Glass & Pearl Ornaments
+      const JEWEL_COUNT = 156;
+      const coutureJewels = [];
+      const jewelSphereGeo = new THREE.SphereGeometry(0.088, 20, 20);
+      const jewelDiamondGeo = new THREE.OctahedronGeometry(0.095, 0);
+      jewelDiamondGeo.scale(0.82, 1.32, 0.82);
+      const jewelCapGeo = new THREE.CylinderGeometry(0.022, 0.028, 0.024, 10);
+
+      const jewelMaterials = initPal.jewels.map((hex, idx) => new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(hex),
+        emissive: new THREE.Color(hex),
+        emissiveIntensity: idx === 1 || idx === 5 ? 0.34 : 0.22,
+        metalness: idx % 2 === 1 ? 0.72 : 0.18,
+        roughness: idx % 2 === 1 ? 0.16 : 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06
+      }));
+
+      for (let i = 0; i < JEWEL_COUNT; i++) {
+        const hNorm = clamp(0.05 + ((i * 0.6180339887) % 0.88), 0.05, 0.92);
+        const theta = i * 2.3999632 + 0.62;
+        const coneR = TREE_BASE_RADIUS * Math.pow(1.0 - hNorm, 0.86);
+        const r = coneR * (0.86 + (i % 3) * 0.06);
+        const y = TREE_BASE_Y + hNorm * TREE_HEIGHT + 0.08;
+
+        const treeSlot = new THREE.Vector3(Math.sin(theta) * r, y, Math.cos(theta) * r);
+
+        const ht = (i / JEWEL_COUNT) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(ht), 3) * 0.185;
+        const hy = (13 * Math.cos(ht) - 5 * Math.cos(2 * ht) - 2 * Math.cos(3 * ht) - Math.cos(4 * ht)) * 0.185;
+        const heartSlot = new THREE.Vector3(hx, 3.95 + hy, Math.cos(i * 1.7) * 0.45);
+
+        const sa = i * 2.39996 + 1.1;
+        const sr = 1.1 + ((i * 17) % 23) / 22 * 5.6;
+        const scatterSlot = new THREE.Vector3(Math.cos(sa) * sr, 0.16, Math.sin(sa) * sr);
+
+        const yn = 1 - 2 * ((i + 0.5) / JEWEL_COUNT);
+        const rh = Math.sqrt(Math.max(0.04, 1 - yn * yn));
+        const nr = 3.1 + (i % 4) * 0.65;
+        const nebulaSlot = new THREE.Vector3(Math.cos(sa) * rh * nr, 3.85 + yn * nr * 0.6, Math.sin(sa) * rh * nr);
+
+        const va = (i / JEWEL_COUNT) * Math.PI * 2;
+        const vr = i % 2 === 0 ? 3.65 : 5.15;
+        const vortexSlot = new THREE.Vector3(Math.cos(va) * vr, 3.85 + Math.sin(va) * vr * 0.34, Math.sin(va) * vr * 0.94);
+
+        const holder = new THREE.Group();
+        holder.position.copy(treeSlot);
+        const isDiamond = i % 4 === 0;
+        const matIdx = i % jewelMaterials.length;
+        const bodyMesh = new THREE.Mesh(isDiamond ? jewelDiamondGeo : jewelSphereGeo, jewelMaterials[matIdx]);
+        const scaleVal = lerp(1.22, 0.68, hNorm) * (0.88 + (i % 3) * 0.12);
+        holder.scale.setScalar(scaleVal);
+        holder.add(bodyMesh);
+
+        const capMesh = new THREE.Mesh(jewelCapGeo, brassTrimMat);
+        capMesh.position.y = isDiamond ? 0.115 : 0.088;
+        holder.add(capMesh);
+
+        treeGroup.add(holder);
+        coutureJewels.push({
+          holder,
+          isDiamond,
+          treeSlot,
+          heartSlot,
+          scatterSlot,
+          nebulaSlot,
+          vortexSlot,
+          curPos: treeSlot.clone(),
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Triple Interwoven Flowing Light-Wave Silk Ribbons + 320 Helical Fairy Pearls
+      const ribbonUniformsList = [];
+      function createGarlandRibbon(phaseOffset, colorHex, radiusMul = 1.02, tubeRad = 0.022) {
         const pts = [];
-        for (let i = 0; i <= 220; i++) {
-          const h = (i / 220) * 0.94;
+        for (let i = 0; i <= 240; i++) {
+          const h = (i / 240) * 0.95;
           const pt = getSpiralPoint(h, phaseOffset);
-          pt.x *= 1.02;
-          pt.z *= 1.02;
+          pt.x *= radiusMul;
+          pt.z *= radiusMul;
           pts.push(pt);
         }
         const curve = new THREE.CatmullRomCurve3(pts);
-        const geo = new THREE.TubeGeometry(curve, 200, 0.02, 7, false);
-        const mat = new THREE.MeshBasicMaterial({
-          color: colorHex,
+        const geo = new THREE.TubeGeometry(curve, 240, tubeRad, 8, false);
+        const uniforms = {
+          uTime: { value: 0 },
+          uColor: { value: new THREE.Color(colorHex) },
+          uAccent: { value: new THREE.Color(0xffffff) },
+          uOpacity: { value: 0.56 }
+        };
+        ribbonUniformsList.push(uniforms);
+        const mat = new THREE.ShaderMaterial({
           transparent: true,
-          opacity: 0.46,
-          blending: THREE.AdditiveBlending
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          uniforms,
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColor;
+            uniform vec3 uAccent;
+            uniform float uOpacity;
+            varying vec2 vUv;
+            void main() {
+              float flow1 = pow(sin(vUv.x * 22.0 - uTime * 3.4) * 0.5 + 0.5, 3.0);
+              float flow2 = pow(sin(vUv.x * 9.0 + uTime * 1.8) * 0.5 + 0.5, 2.0);
+              float coreProfile = sin(vUv.y * 3.14159265);
+              vec3 col = mix(uColor, uAccent, flow1 * 0.65 + flow2 * 0.2);
+              float alpha = uOpacity * (0.42 + flow1 * 0.58) * (0.55 + 0.45 * coreProfile);
+              gl_FragColor = vec4(col * 1.18, alpha);
+            }
+          `
         });
         return new THREE.Mesh(geo, mat);
       }
-      const ribbonA = createGarlandRibbon(0, 0xf8ce46);
-      const ribbonB = createGarlandRibbon(Math.PI, 0x65c47b);
-      treeGroup.add(ribbonA, ribbonB);
+      const ribbonA = createGarlandRibbon(0, initPal.ribbons[0], 1.025, 0.022);
+      const ribbonB = createGarlandRibbon((Math.PI * 2) / 3, initPal.ribbons[1], 1.015, 0.018);
+      const ribbonC = createGarlandRibbon((Math.PI * 4) / 3, initPal.ribbons[2], 1.005, 0.016);
+      treeGroup.add(ribbonA, ribbonB, ribbonC);
 
-      // Faceted Crystal Star Topper
+      // 320 Helical Micro Fairy-Light Pearls along the Ribbons
+      const FAIRY_PEARL_COUNT = 320;
+      const fairyPearlGeo = new THREE.BufferGeometry();
+      const fairyPearlPos = new Float32Array(FAIRY_PEARL_COUNT * 3);
+      for (let i = 0; i < FAIRY_PEARL_COUNT; i++) {
+        const strand = i % 3;
+        const h = ((i / FAIRY_PEARL_COUNT) * 0.94);
+        const pt = getSpiralPoint(h, (strand * Math.PI * 2) / 3);
+        fairyPearlPos[i * 3]     = pt.x * 1.03;
+        fairyPearlPos[i * 3 + 1] = pt.y;
+        fairyPearlPos[i * 3 + 2] = pt.z * 1.03;
+      }
+      fairyPearlGeo.setAttribute('position', new THREE.BufferAttribute(fairyPearlPos, 3));
+      const fairyPearlMat = new THREE.PointsMaterial({
+        size: 0.20,
+        map: warmGlowTex,
+        color: new THREE.Color(initPal.ribbons[0]),
+        transparent: true,
+        opacity: 0.88,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const fairyPearlPoints = new THREE.Points(fairyPearlGeo, fairyPearlMat);
+      treeGroup.add(fairyPearlPoints);
+
+      // Kinetic Astrolabe Bethlehem Star Finial
       const starGroup = new THREE.Group();
-      const STAR_HOME_Y = TREE_BASE_Y + TREE_HEIGHT + 0.34;
+      const STAR_HOME_Y = TREE_BASE_Y + TREE_HEIGHT + 0.38;
       starGroup.position.set(0, STAR_HOME_Y, 0);
       treeGroup.add(starGroup);
 
-      const starOcta = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.34, 0),
-        new THREE.MeshStandardMaterial({
-          color: 0xfff3a6,
-          emissive: 0xf8ce46,
-          emissiveIntensity: 0.85,
-          roughness: 0.15,
-          metalness: 0.45
-        })
-      );
-      starOcta.scale.set(1, 1.32, 0.55);
+      const starCoreMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(initPal.starCore),
+        emissive: new THREE.Color(initPal.starEmissive),
+        emissiveIntensity: 0.95,
+        roughness: 0.12,
+        metalness: 0.58
+      });
+
+      const starOcta = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), starCoreMat);
+      starOcta.scale.set(0.92, 1.42, 0.52);
       starGroup.add(starOcta);
 
-      const starCross = starOcta.clone();
-      starCross.rotation.z = Math.PI * 0.25;
-      starCross.scale.set(0.75, 0.95, 0.45);
-      starGroup.add(starCross);
+      const starCrossH = new THREE.Mesh(new THREE.OctahedronGeometry(0.30, 0), starCoreMat);
+      starCrossH.scale.set(1.38, 0.72, 0.46);
+      starGroup.add(starCrossH);
+
+      const starCrossDiag = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), starCoreMat);
+      starCrossDiag.rotation.z = Math.PI * 0.25;
+      starCrossDiag.scale.set(0.95, 0.95, 0.42);
+      starGroup.add(starCrossDiag);
+
+      // Dual Counter-Rotating Brushed Gold Astrolabe Halo Rings
+      const starRingOuter = new THREE.Mesh(
+        new THREE.TorusGeometry(0.54, 0.011, 12, 64),
+        brassTrimMat
+      );
+      starGroup.add(starRingOuter);
+
+      const starRingInner = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.009, 12, 56),
+        brassTrimMat
+      );
+      starRingInner.rotation.x = Math.PI * 0.32;
+      starGroup.add(starRingInner);
 
       const starHalo = new THREE.Sprite(new THREE.SpriteMaterial({
         map: warmGlowTex,
-        color: 0xf8ce46,
+        color: new THREE.Color(initPal.starEmissive),
         transparent: true,
-        opacity: 0.90,
+        opacity: 0.92,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       }));
-      starHalo.scale.set(2.25, 2.25, 1);
+      starHalo.scale.set(2.55, 2.55, 1);
       starGroup.add(starHalo);
 
+      const starFlareStreak = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: warmGlowTex,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.52,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      starFlareStreak.scale.set(3.8, 0.32, 1);
+      starGroup.add(starFlareStreak);
+
       const starHitMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.62, 10, 10),
+        new THREE.SphereGeometry(0.68, 10, 10),
         new THREE.MeshBasicMaterial({ visible: false })
       );
       starGroup.add(starHitMesh);
@@ -3514,22 +4078,175 @@
         updateRheologyWaveSVG();
       });
 
+      // Smooth Haute-Couture Palette Target Colors (Interpolated Silky-Smoothly in 60fps Loop)
+      const paletteTargets = {
+        skyTop: new THREE.Color(initPal.skyTop),
+        skyMid: new THREE.Color(initPal.skyMid),
+        auroraA: new THREE.Color(initPal.auroraA),
+        auroraB: new THREE.Color(initPal.auroraB),
+        auroraC: new THREE.Color(initPal.auroraC),
+        foliage: initPal.foliage.map((c) => new THREE.Color(c)),
+        ribbons: initPal.ribbons.map((c) => new THREE.Color(c)),
+        jewels: initPal.jewels.map((c) => new THREE.Color(c)),
+        lakeGlow: new THREE.Color(initPal.lakeGlow),
+        lakeSecondary: new THREE.Color(initPal.lakeSecondary),
+        starCore: new THREE.Color(initPal.starCore),
+        starEmissive: new THREE.Color(initPal.starEmissive)
+      };
+
+      function applyHautePalette(idx, fromAuto = false) {
+        const safeIdx = ((idx % HAUTE_PALETTES.length) + HAUTE_PALETTES.length) % HAUTE_PALETTES.length;
+        state.auroraIdx = safeIdx;
+        const pal = HAUTE_PALETTES[safeIdx];
+
+        paletteTargets.skyTop.set(pal.skyTop);
+        paletteTargets.skyMid.set(pal.skyMid);
+        paletteTargets.auroraA.set(pal.auroraA);
+        paletteTargets.auroraB.set(pal.auroraB);
+        paletteTargets.auroraC.set(pal.auroraC);
+        pal.foliage.forEach((hex, i) => paletteTargets.foliage[i].set(hex));
+        pal.ribbons.forEach((hex, i) => paletteTargets.ribbons[i].set(hex));
+        pal.jewels.forEach((hex, i) => paletteTargets.jewels[i].set(hex));
+        paletteTargets.lakeGlow.set(pal.lakeGlow);
+        paletteTargets.lakeSecondary.set(pal.lakeSecondary);
+        paletteTargets.starCore.set(pal.starCore);
+        paletteTargets.starEmissive.set(pal.starEmissive);
+
+        state.auroraBoost = fromAuto ? 0.52 : 0.85;
+
+        // Sync CSS Custom Properties for Apple Liquid Glass Accents & Toast Aura
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--accent-primary', pal.uiAccent);
+        rootStyle.setProperty('--accent-secondary', pal.uiSecondary);
+        rootStyle.setProperty('--accent-tertiary', pal.uiTertiary);
+        if (auraEl) {
+          auraEl.style.background = `linear-gradient(90deg, ${pal.uiAccent} 0%, ${pal.uiSecondary} 52%, ${pal.uiTertiary} 100%)`;
+          auraEl.style.boxShadow = `0 0 24px ${pal.uiAccent}99`;
+        }
+        const rheologyPath = document.getElementById('rheologyWavePath');
+        if (rheologyPath) rheologyPath.setAttribute('stroke', pal.uiAccent);
+
+        document.querySelectorAll('.aurora-swatch-btn').forEach((b) => {
+          b.classList.toggle('active', parseInt(b.dataset.aurora || '0', 10) === safeIdx);
+        });
+        document.querySelectorAll('.couture-orb-btn').forEach((b) => {
+          b.classList.toggle('active', parseInt(b.dataset.palette || '0', 10) === safeIdx);
+        });
+      }
+
       document.querySelectorAll('.aurora-swatch-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
+          wakeUI();
           SoundEngine.unlockAndEnable();
-          SoundEngine.playFoley('celesta', 0.7);
+          SoundEngine.playFoley('celesta', 0.72);
           pulseAura();
-          const idx = clamp(parseInt(btn.dataset.aurora || '0', 10), 0, AURORA_THEMES.length - 1);
-          state.auroraIdx = idx;
-          const th = AURORA_THEMES[idx];
-          skyUniforms.uTopColor.value.setRGB(...th.top);
-          skyUniforms.uMidColor.value.setRGB(...th.mid);
-          skyUniforms.uAuroraA.value.setRGB(...th.a1);
-          skyUniforms.uAuroraB.value.setRGB(...th.a2);
-          state.auroraBoost = 0.75;
-          document.querySelectorAll('.aurora-swatch-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          state.autoSymphony = false;
+          document.getElementById('autoSymphonyBtn').classList.remove('active');
+          const idx = clamp(parseInt(btn.dataset.aurora || '0', 10), 0, HAUTE_PALETTES.length - 1);
+          applyHautePalette(idx, false);
+          triggerIceRipple(0, 0);
         });
+      });
+
+      document.querySelectorAll('.couture-orb-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          wakeUI();
+          SoundEngine.unlockAndEnable();
+          const idx = clamp(parseInt(btn.dataset.palette || '0', 10), 0, HAUTE_PALETTES.length - 1);
+          SoundEngine.playFoley('celesta', 0.35 + idx * 0.1);
+          pulseAura();
+          state.autoSymphony = false;
+          document.getElementById('autoSymphonyBtn').classList.remove('active');
+          applyHautePalette(idx, false);
+          triggerIceRipple(0, 0);
+        });
+      });
+
+      const autoSymphonyBtn = document.getElementById('autoSymphonyBtn');
+      autoSymphonyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        wakeUI();
+        SoundEngine.unlockAndEnable();
+        state.autoSymphony = !state.autoSymphony;
+        autoSymphonyBtn.classList.toggle('active', state.autoSymphony);
+        if (state.autoSymphony) {
+          state.symphonyClock = 0;
+          applyHautePalette((state.auroraIdx + 1) % HAUTE_PALETTES.length, true);
+        }
+        SoundEngine.playFoley('reveal');
+        pulseAura();
+      });
+
+      const shimmerSlider = document.getElementById('shimmerSlider');
+      if (shimmerSlider) {
+        shimmerSlider.addEventListener('input', (e) => {
+          state.shimmerIntensity = clamp(parseInt(e.target.value, 10) / 100, 0.2, 1.0);
+          foliageUniforms.uShimmer.value = state.shimmerIntensity;
+        });
+      }
+
+      // Apple visionOS Floating Micro-HUD Tooltip Wiring
+      const hudTipEl = document.getElementById('appleHudTooltip');
+      const TIP_DICTIONARY = {
+        'Toggle Bar': '灵动控制岛 · Island',
+        'Organic Hang': '自然垂坠 · Organic',
+        'Symmetric Grid': '黄金阵列 · Symmetry',
+        'Tower Stack': '叠叠高塔 · Tower',
+        'Harmonic Wave': '多米诺音浪 · Wave',
+        'Circle Gathering': '篝火茶会 · Gathering',
+        'Compose Note': '书写火漆信 · Note',
+        'Read Notes': '展读心愿笺 · Read',
+        'Rheology & Atmosphere': '高级调色与流变学 · Atelier',
+        'Breeze': '微风轻拂 · Breeze',
+        'Hand Tracking': '空间手势识别 · Hand',
+        'Upload Artwork': '挂载画作 · Gallery',
+        'Capture Frame': '典藏艺术海报 · Poster',
+        'Audio': '水晶八音盒音效 · Audio',
+        'Dispense One': '挤出一只软萌挂件 · Dispense',
+        'Dispense Cascade': '十连缤纷礼赞 · Cascade',
+        'Tree': '高定松塔 · Couture Tree',
+        'Heart': '璀璨心形 · Heart',
+        'Mirror Lake': '黑曜镜湖 · Mirror Lake',
+        'Constellation': '璀璨星云 · Nebula',
+        'Orbit': '星环轨道 · Orbit',
+        'Signature Gaze': '经典坏笑 · Signature',
+        'Joyful Gaze': '治愈笑颜 · Joyful',
+        'Serene Gaze': '静谧微醺 · Serene',
+        'Original Mochi': '原味奶黄釉 · Custard',
+        'Celadon Glaze': '青瓷抹茶釉 · Celadon',
+        'Amber Glaze': '焦糖琥珀釉 · Amber',
+        'Velvet Glaze': '丝绒莓果釉 · Velvet',
+        'Standard': '全景标准镜 · 35mm',
+        'Low Angle': '仰视剧场镜 · 24mm',
+        'Macro': '微距特写镜 · 85mm',
+        'Crystal Dome': '水晶雪球穹顶 · Dome',
+        'Music Box': '自动八音盒演奏 · Carol'
+      };
+
+      function showHudTip(el) {
+        if (!hudTipEl || !el) return;
+        const text = el.getAttribute('data-tip') || TIP_DICTIONARY[el.getAttribute('aria-label') || ''];
+        if (!text) return;
+        hudTipEl.textContent = text;
+        const r = el.getBoundingClientRect();
+        const cx = clamp(r.left + r.width * 0.5, 76, window.innerWidth - 76);
+        const placeBelow = r.top < 72;
+        const cy = placeBelow ? (r.bottom + 10) : (r.top - 34);
+        hudTipEl.style.left = `${cx}px`;
+        hudTipEl.style.top = `${cy}px`;
+        hudTipEl.classList.add('visible');
+      }
+
+      function hideHudTip() {
+        if (hudTipEl) hudTipEl.classList.remove('visible');
+      }
+
+      document.querySelectorAll('button, [data-tip]').forEach((el) => {
+        el.addEventListener('pointerenter', () => showHudTip(el));
+        el.addEventListener('pointerleave', hideHudTip);
+        el.addEventListener('pointerdown', hideHudTip);
       });
 
       document.querySelectorAll('.weather-btn').forEach((btn) => {
@@ -3868,8 +4585,9 @@
         ctx.drawImage(srcCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
         ctx.restore();
 
-        // 5 Signature Wordless Palette Dots (#F8CE46, #65C47B, #EFE0C2, #6B6551, #168759)
-        const swatches = ['#F8CE46', '#65C47B', '#EFE0C2', '#6B6551', '#168759'];
+        // 5 Signature Haute-Couture Palette Dots synced with active Color World
+        const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
+        const swatches = activePal.swatches || ['#0B5D42', '#18A873', '#FFDF7D', '#E63958', '#FFF6EA'];
         const startX = W * 0.5 - ((swatches.length - 1) * 44) * 0.5;
         swatches.forEach((hex, idx) => {
           ctx.fillStyle = hex;
@@ -4221,6 +4939,57 @@
         skyUniforms.uTime.value = elapsed;
         iceUniforms.uTime.value = elapsed;
         foliageUniforms.uTime.value = elapsed;
+        for (let rIdx = 0; rIdx < ribbonUniformsList.length; rIdx++) {
+          ribbonUniformsList[rIdx].uTime.value = elapsed;
+        }
+
+        // Auto-Chromatic Symphony Cycle
+        if (state.autoSymphony) {
+          state.symphonyClock += dt;
+          if (state.symphonyClock >= 5.2) {
+            state.symphonyClock = 0;
+            applyHautePalette((state.auroraIdx + 1) % HAUTE_PALETTES.length, true);
+          }
+        }
+
+        // Silky-Smooth Apple Color Interpolation Across Sky, Lake, Foliage, Ribbons, Lights & Jewels
+        const cRate = Math.min(1, dt * 2.8);
+        skyUniforms.uTopColor.value.lerp(paletteTargets.skyTop, cRate);
+        skyUniforms.uMidColor.value.lerp(paletteTargets.skyMid, cRate);
+        skyUniforms.uAuroraA.value.lerp(paletteTargets.auroraA, cRate);
+        skyUniforms.uAuroraB.value.lerp(paletteTargets.auroraB, cRate);
+        skyUniforms.uAuroraC.value.lerp(paletteTargets.auroraC, cRate);
+
+        iceUniforms.uLakeGlowA.value.lerp(paletteTargets.lakeGlow, cRate);
+        iceUniforms.uLakeGlowB.value.lerp(paletteTargets.lakeSecondary, cRate);
+
+        foliageUniforms.uPal0.value.lerp(paletteTargets.foliage[0], cRate);
+        foliageUniforms.uPal1.value.lerp(paletteTargets.foliage[1], cRate);
+        foliageUniforms.uPal2.value.lerp(paletteTargets.foliage[2], cRate);
+        foliageUniforms.uPal3.value.lerp(paletteTargets.foliage[3], cRate);
+        foliageUniforms.uPal4.value.lerp(paletteTargets.foliage[4], cRate);
+        foliageUniforms.uPal5.value.lerp(paletteTargets.foliage[5], cRate);
+
+        ribbonUniformsList[0].uColor.value.lerp(paletteTargets.ribbons[0], cRate);
+        ribbonUniformsList[1].uColor.value.lerp(paletteTargets.ribbons[1], cRate);
+        ribbonUniformsList[2].uColor.value.lerp(paletteTargets.ribbons[2], cRate);
+        fairyPearlMat.color.lerp(paletteTargets.ribbons[0], cRate);
+
+        for (let jm = 0; jm < jewelMaterials.length; jm++) {
+          jewelMaterials[jm].color.lerp(paletteTargets.jewels[jm], cRate);
+          jewelMaterials[jm].emissive.lerp(paletteTargets.jewels[jm], cRate);
+        }
+
+        starCoreMat.color.lerp(paletteTargets.starCore, cRate);
+        starCoreMat.emissive.lerp(paletteTargets.starEmissive, cRate);
+        starHalo.material.color.lerp(paletteTargets.starEmissive, cRate);
+        coreTreeLight.color.lerp(paletteTargets.foliage[3], cRate);
+        rimLightLeft.color.lerp(paletteTargets.foliage[2], cRate);
+        rimLightRight.color.lerp(paletteTargets.foliage[4], cRate);
+
+        for (let cg = 0; cg < coreGlowSprites.length; cg++) {
+          coreGlowSprites[cg].material.color.lerp(paletteTargets.foliage[cg % 2 === 0 ? 3 : 4], cRate);
+        }
 
         state.auroraBoost = lerp(state.auroraBoost, 0, dt * 1.8);
         skyUniforms.uBoost.value = state.auroraBoost;
@@ -4253,8 +5022,30 @@
         foliageUniforms.uVortex.value  = state.vortexBlend;
 
         const nonTree = clamp(state.heartBlend + state.scatterBlend + state.nebulaBlend + state.vortexBlend, 0, 1);
-        ribbonA.material.opacity = 0.46 * (1 - nonTree);
-        ribbonB.material.opacity = 0.42 * (1 - nonTree);
+        ribbonUniformsList[0].uOpacity.value = 0.62 * (1 - nonTree);
+        ribbonUniformsList[1].uOpacity.value = 0.50 * (1 - nonTree);
+        ribbonUniformsList[2].uOpacity.value = 0.44 * (1 - nonTree);
+        fairyPearlMat.opacity = (0.72 + 0.22 * Math.sin(elapsed * 3.2)) * (1 - nonTree);
+        pedestalGroup.visible = nonTree < 0.65;
+        for (let cg = 0; cg < coreGlowSprites.length; cg++) {
+          coreGlowSprites[cg].visible = nonTree < 0.7;
+        }
+
+        // Morph & Shimmer the 156 Physical 3D Couture Jewel Ornaments
+        for (let j = 0; j < coutureJewels.length; j++) {
+          const jw = coutureJewels[j];
+          const jTarget = jw.treeSlot.clone();
+          if (state.heartBlend > 0.005) jTarget.lerp(jw.heartSlot, state.heartBlend);
+          if (state.scatterBlend > 0.005) jTarget.lerp(jw.scatterSlot, state.scatterBlend);
+          if (state.nebulaBlend > 0.005) jTarget.lerp(jw.nebulaSlot, state.nebulaBlend);
+          if (state.vortexBlend > 0.005) jTarget.lerp(jw.vortexSlot, state.vortexBlend);
+          jw.curPos.lerp(jTarget, Math.min(1, dt * 6.2));
+          jw.holder.position.copy(jw.curPos);
+          jw.holder.position.y += Math.sin(elapsed * 2.0 + jw.phase) * 0.018;
+          if (jw.isDiamond) {
+            jw.holder.rotation.y = elapsed * 0.9 + jw.phase;
+          }
+        }
 
         state.globeAlpha = lerp(state.globeAlpha, state.snowGlobeEnabled ? 0.22 : 0.0, dt * 4);
         snowGlobeMesh.material.opacity = state.globeAlpha;
@@ -4287,8 +5078,12 @@
         state.pitchOffset = lerp(state.pitchOffset, state.targetPitchOffset, dt * 5);
         worldPivot.rotation.y = state.yaw;
 
-        starGroup.rotation.y = elapsed * 0.85;
-        starHalo.scale.setScalar(2.20 + Math.sin(elapsed * 3.4) * 0.16);
+        starGroup.rotation.y = elapsed * 0.78;
+        starRingOuter.rotation.x = Math.sin(elapsed * 0.9) * 0.55;
+        starRingOuter.rotation.y = elapsed * 1.35;
+        starRingInner.rotation.z = -elapsed * 1.65;
+        starHalo.scale.setScalar(2.50 + Math.sin(elapsed * 3.4) * 0.20);
+        starFlareStreak.material.opacity = 0.42 + 0.18 * Math.sin(elapsed * 2.7);
 
         state.sitPovBlend = lerp(state.sitPovBlend, state.sitPovActive ? 1 : 0, dt * 4.5);
         const lens = CAMERA_LENSES[state.lensIdx] || CAMERA_LENSES[0];
@@ -4487,8 +5282,9 @@
           for (let i = 1; i < cursorTrail.length; i++) {
             const p0 = cursorTrail[i - 1];
             const p1 = cursorTrail[i];
-            const alpha = (1 - p1.age / 0.36) * 0.42;
-            overlayCtx.strokeStyle = `rgba(248, 206, 70, ${alpha.toFixed(3)})`;
+            const alpha = (1 - p1.age / 0.36) * 0.48;
+            const trCol = foliageUniforms.uPal3.value;
+            overlayCtx.strokeStyle = `rgba(${Math.round(trCol.r * 255)}, ${Math.round(trCol.g * 255)}, ${Math.round(trCol.b * 255)}, ${alpha.toFixed(3)})`;
             overlayCtx.lineWidth = (1 - p1.age / 0.36) * 3.5 * dpr;
             overlayCtx.lineCap = 'round';
             overlayCtx.beginPath();
