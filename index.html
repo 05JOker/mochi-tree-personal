@@ -11,18 +11,23 @@
     :root {
       --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --mochi-yellow: #f8ce46;
-      --mochi-amber: #ec9e38;
-      --mochi-jade: #65c47b;
-      --mochi-cream: #efe0c2;
-      --accent-primary: #ffdf7d;
-      --accent-secondary: #6ee7b7;
-      --accent-tertiary: #f46d85;
-      --accent-glow: rgba(255, 223, 125, 0.46);
-      --glass-bg: linear-gradient(145deg, rgba(24, 26, 38, 0.62) 0%, rgba(12, 14, 22, 0.52) 100%);
-      --glass-border: rgba(255, 250, 240, 0.19);
-      --glass-highlight: rgba(255, 255, 255, 0.30);
+      --ease-spring: cubic-bezier(0.28, 1.72, 0.46, 1);
+      --ease-jelly: cubic-bezier(0.24, 1.88, 0.42, 1);
+      --mochi-yellow: #e6cfa3;
+      --mochi-amber: #c79e63;
+      --mochi-jade: #6e9c8d;
+      --mochi-cream: #f5efe4;
+      --accent-primary: #e6cfa3;
+      --accent-secondary: #8cb5a6;
+      --accent-tertiary: #d1886f;
+      --accent-glow: rgba(230, 207, 163, 0.38);
+      --gold-grad: linear-gradient(135deg, #f5e7cb 0%, #dfc18d 52%, #be965b 100%);
+      --glass-bg: linear-gradient(155deg, rgba(20, 22, 24, 0.58) 0%, rgba(10, 12, 14, 0.68) 100%);
+      --glass-border: rgba(245, 236, 220, 0.15);
+      --glass-highlight: rgba(255, 250, 242, 0.28);
+      --glass-shadow: 0 24px 58px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0.5px rgba(255, 251, 244, 0.26), inset 0 -1px 0.5px rgba(0, 0, 0, 0.38);
+      --font-editorial: "Didot", "Bodoni MT", "New York", "Times New Roman", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
     }
 
     * {
@@ -40,10 +45,22 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0a0d16;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
-      color: #fffdf7;
+      background: #06090a;
+      font-family: var(--font-sans);
+      color: #f7f3eb;
       touch-action: none;
+    }
+
+    @keyframes jellyPop {
+      0%   { transform: scale(1); }
+      28%  { transform: scale(0.84, 1.14); }
+      56%  { transform: scale(1.13, 0.90); }
+      78%  { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .jelly-pop {
+      animation: jellyPop 0.52s var(--ease-apple);
     }
 
     #canvasContainer {
@@ -69,9 +86,21 @@
       pointer-events: none;
       z-index: 2;
       background:
-        radial-gradient(ellipse 64% 56% at 50% 44%, rgba(255, 223, 125, 0.055) 0%, transparent 66%),
-        radial-gradient(ellipse 94% 90% at 50% 50%, transparent 52%, rgba(4, 6, 14, 0.62) 100%);
-      transition: background 0.8s var(--ease-silk);
+        radial-gradient(ellipse 60% 52% at 50% 44%, rgba(230, 207, 163, 0.042) 0%, transparent 68%),
+        radial-gradient(ellipse 96% 92% at 50% 50%, transparent 46%, rgba(3, 5, 8, 0.74) 100%);
+      transition: background 0.9s var(--ease-silk);
+    }
+
+    /* Tactile Cinema Film Grain Layer (Awwwards / Luxury Gallery Texture) */
+    #filmGrainOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.036;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
     }
 
     #overlayFxCanvas {
@@ -83,21 +112,21 @@
       z-index: 4;
     }
 
-    /* Wordless Ambient Feedback Pulse Aura (From Webpage 1 Luxury Language) */
+    /* Wordless Ambient Feedback Pulse Aura */
     #spatialToast {
       position: fixed;
       top: 18px;
       left: 50%;
-      width: 52px;
-      height: 5px;
+      width: 58px;
+      height: 4px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #f8ce46 0%, #65c47b 52%, #ec9e38 100%);
-      box-shadow: 0 0 22px rgba(248, 206, 70, 0.65);
-      transform: translate3d(-50%, -6px, 0) scaleX(0.55);
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 52%, var(--accent-tertiary) 100%);
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translate3d(-50%, -8px, 0) scaleX(0.45);
       opacity: 0;
       pointer-events: none;
       z-index: 35;
-      transition: opacity 0.42s ease, transform 0.55s var(--ease-apple);
+      transition: opacity 0.42s ease, transform 0.62s var(--ease-spring);
     }
 
     #spatialToast.visible {
@@ -111,8 +140,9 @@
     #dispenserDock,
     #spatialControlDock,
     #couturePaletteDock,
-    #hearthPartyHud {
-      transition: opacity 0.75s var(--ease-silk), transform 0.55s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+    #hearthPartyHud,
+    #editorialPlaque {
+      transition: opacity 0.85s var(--ease-silk), transform 0.62s var(--ease-spring), box-shadow 0.45s var(--ease-apple);
     }
 
     body.zen-idle #installationIsland:not(:hover),
@@ -120,8 +150,114 @@
     body.zen-idle #dispenserDock:not(:hover),
     body.zen-idle #spatialControlDock:not(:hover),
     body.zen-idle #couturePaletteDock:not(:hover),
-    body.zen-idle #hearthPartyHud:not(:hover) {
-      opacity: 0.36;
+    body.zen-idle #hearthPartyHud:not(:hover),
+    body.zen-idle #editorialPlaque:not(:hover) {
+      opacity: 0.32;
+    }
+
+    /* Editorial Gallery Exhibition Plaque & Live Sway Telemetry */
+    #editorialPlaque {
+      position: fixed;
+      left: clamp(16px, 2.4vw, 30px);
+      bottom: clamp(18px, 2.6vh, 28px);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(16, 18, 20, 0.44) 0%, rgba(8, 9, 11, 0.54) 100%);
+      border: 1px solid rgba(245, 236, 220, 0.11);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 240, 0.16);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      cursor: pointer;
+    }
+
+    #editorialPlaque:hover {
+      border-color: rgba(230, 207, 163, 0.38);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    #editorialPlaque:active {
+      transform: scale(0.96);
+    }
+
+    .plaque-top-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .plaque-serif-title {
+      font-family: var(--font-editorial);
+      font-size: 16px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: #f7f1e5;
+    }
+
+    .plaque-edition-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      opacity: 0.86;
+    }
+
+    .plaque-palette-label {
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: rgba(245, 238, 226, 0.64);
+      white-space: nowrap;
+    }
+
+    .plaque-sway-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1px;
+    }
+
+    .plaque-sway-caption {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(230, 207, 163, 0.72);
+    }
+
+    .plaque-sway-track {
+      position: relative;
+      width: 64px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.12);
+      overflow: visible;
+    }
+
+    .plaque-sway-center {
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      width: 1px;
+      height: 7px;
+      background: rgba(255, 248, 236, 0.24);
+      transform: translateX(-50%);
+    }
+
+    #swayMeterDot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-glow);
+      transform: translate(-50%, -50%);
+      will-change: transform;
     }
 
     /* Apple visionOS Floating Micro-HUD Caption Pill */
@@ -282,25 +418,25 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle at 38% 28%, #fff176 0%, #f8ce46 58%, #e5962d 100%);
+      border: 1px solid rgba(255, 248, 234, 0.35);
+      background: radial-gradient(circle at 35% 28%, #fbf2de 0%, #dfc28f 58%, #b38b50 100%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
       box-shadow:
-        0 4px 14px rgba(236, 158, 56, 0.42),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.78);
-      transition: transform 0.32s var(--ease-spring);
+        0 6px 18px rgba(190, 150, 91, 0.34),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.82);
+      transition: transform 0.42s var(--ease-spring);
     }
 
     #islandOrbBtn:hover {
-      transform: scale(1.08);
+      transform: scale(1.11, 0.94);
     }
 
     #islandOrbBtn:active {
-      transform: scale(0.92);
+      transform: scale(0.86, 1.12);
     }
 
     .island-collapsible-body {
@@ -312,23 +448,24 @@
     .nailong-count-pill {
       height: 26px;
       min-width: 34px;
-      padding: 0 8px;
+      padding: 0 9px;
       border-radius: 999px;
-      background: rgba(248, 206, 70, 0.14);
-      border: 1px solid rgba(248, 206, 70, 0.32);
-      color: #ffe88a;
+      background: rgba(230, 207, 163, 0.12);
+      border: 1px solid rgba(230, 207, 163, 0.28);
+      color: #f3e2c1;
       font-size: 11.5px;
       font-weight: 600;
+      letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.28s var(--ease-spring), background 0.28s ease;
+      transition: transform 0.38s var(--ease-spring), background 0.28s ease;
     }
 
     .nailong-count-pill.bump {
-      transform: scale(1.18);
-      background: rgba(248, 206, 70, 0.34);
+      transform: scale(1.24, 0.88);
+      background: rgba(230, 207, 163, 0.28);
     }
 
     .pose-seg-track {
@@ -337,8 +474,8 @@
       gap: 2px;
       padding: 2px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 252, 245, 0.045);
+      border: 1px solid rgba(255, 248, 235, 0.08);
     }
 
     .nailong-pose-btn {
@@ -347,22 +484,27 @@
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: rgba(255, 248, 232, 0.62);
+      color: rgba(246, 239, 226, 0.62);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.26s var(--ease-apple);
+      transition: transform 0.36s var(--ease-spring), background 0.28s var(--ease-apple), color 0.25s ease;
     }
 
     .nailong-pose-btn:hover {
       color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .nailong-pose-btn:active {
+      transform: scale(0.86);
     }
 
     .nailong-pose-btn.active {
-      background: #f8ce46;
-      color: #1d1d1f;
-      box-shadow: 0 2px 10px rgba(248, 206, 70, 0.35);
+      background: var(--gold-grad);
+      color: #171410;
+      box-shadow: 0 3px 12px rgba(214, 180, 124, 0.32);
     }
 
     .nailong-pose-btn svg,
@@ -390,17 +532,25 @@
       transition: all 0.28s var(--ease-apple);
     }
 
+    .island-chip-btn {
+      transition: transform 0.38s var(--ease-spring), background 0.28s ease, border-color 0.28s ease;
+    }
+
     .island-chip-btn:hover {
-      background: rgba(248, 206, 70, 0.20);
-      border-color: rgba(248, 206, 70, 0.50);
-      transform: scale(1.07);
+      background: rgba(230, 207, 163, 0.16);
+      border-color: rgba(230, 207, 163, 0.44);
+      transform: scale(1.12);
+    }
+
+    .island-chip-btn:active {
+      transform: scale(0.86);
     }
 
     .island-chip-btn.active {
-      background: linear-gradient(135deg, #f8ce46, #ec9e38);
-      color: #1d1d1f;
+      background: var(--gold-grad);
+      color: #171410;
       border-color: transparent;
-      box-shadow: 0 0 16px rgba(248, 206, 70, 0.42);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     #islandFoldBtn {
@@ -462,30 +612,34 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
+    .glass-glyph-btn {
+      transition: transform 0.42s var(--ease-spring), background 0.3s var(--ease-apple), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
     .glass-glyph-btn:hover {
-      transform: scale(1.08);
-      background: rgba(38, 38, 52, 0.76);
-      border-color: rgba(248, 206, 70, 0.55);
-      box-shadow: 0 0 22px rgba(248, 206, 70, 0.24);
+      transform: translateY(-2px) scale(1.12);
+      background: rgba(28, 30, 34, 0.78);
+      border-color: rgba(230, 207, 163, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), 0 0 20px var(--accent-glow);
       color: #ffffff;
     }
 
     .glass-glyph-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.85, 1.10);
     }
 
     .glass-glyph-btn.active {
-      color: #1d1d1f;
-      background: linear-gradient(135deg, #f8ce46, #ec9e38);
+      color: #171410;
+      background: var(--gold-grad);
       border-color: transparent;
-      box-shadow: 0 0 22px rgba(248, 206, 70, 0.46);
+      box-shadow: 0 0 22px var(--accent-glow);
     }
 
     .glass-glyph-btn svg {
       width: 16px;
       height: 16px;
       stroke: currentColor;
-      stroke-width: 1.75;
+      stroke-width: 1.7;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -499,14 +653,14 @@
       height: 15px;
       padding: 0 3px;
       border-radius: 999px;
-      background: #f8ce46;
-      color: #1d1d1f;
+      background: var(--gold-grad);
+      color: #171410;
       font-size: 9px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #12131c;
+      border: 1.5px solid #0e1013;
     }
 
     #soundToggle.muted .wave-arc {
@@ -564,10 +718,10 @@
     }
 
     #leverFill {
-      width: 8px;
+      width: 7px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #fff078 0%, #f8ce46 52%, #ec9e38 100%);
-      box-shadow: 0 0 14px rgba(248, 206, 70, 0.62);
+      background: linear-gradient(180deg, #faf0dc 0%, #e3c48e 52%, #b88e52 100%);
+      box-shadow: 0 0 14px var(--accent-glow);
       align-self: flex-start;
       height: 12%;
     }
@@ -622,19 +776,19 @@
       background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      color: #f8ce46;
+      color: var(--accent-primary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      transition: transform 0.3s var(--ease-spring), background 0.28s ease;
+      transition: transform 0.38s var(--ease-spring), background 0.28s ease, border-color 0.28s ease;
     }
 
     .dispenser-action-btn:hover {
-      transform: scale(1.1);
-      background: rgba(248, 206, 70, 0.20);
-      border-color: rgba(248, 206, 70, 0.55);
+      transform: scale(1.14);
+      background: rgba(230, 207, 163, 0.16);
+      border-color: rgba(230, 207, 163, 0.48);
     }
 
     .dispenser-action-btn:active {
@@ -705,13 +859,13 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff294, #f8ce46 60%, #e5962d 100%);
-      color: #1d1d1f;
+      background: radial-gradient(circle at 35% 30%, #fbf1dc, #dfc18d 60%, #b58d52 100%);
+      color: #171410;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
-      box-shadow: 0 4px 12px rgba(236, 158, 56, 0.45);
+      box-shadow: 0 4px 14px rgba(190, 150, 91, 0.38), inset 0 1px 1.5px rgba(255, 255, 255, 0.8);
       touch-action: none;
     }
 
@@ -865,36 +1019,42 @@
 
     .spatial-mode-btn,
     .mood-btn {
-      width: 32px;
-      height: 32px;
+      width: 33px;
+      height: 33px;
       border-radius: 50%;
       border: none;
       background: transparent;
-      color: rgba(255, 248, 232, 0.65);
+      color: rgba(247, 240, 228, 0.64);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.28s var(--ease-apple);
+      transition: transform 0.42s var(--ease-spring), background 0.28s var(--ease-apple), color 0.25s ease, box-shadow 0.3s ease;
     }
 
     .spatial-mode-btn:hover,
     .mood-btn:hover {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.09);
-      transform: scale(1.06);
+      background: rgba(255, 250, 240, 0.09);
+      transform: translateY(-2px) scale(1.13);
+    }
+
+    .spatial-mode-btn:active,
+    .mood-btn:active {
+      transform: scale(0.84, 1.12);
     }
 
     .spatial-mode-btn.active {
-      background: linear-gradient(135deg, #f8ce46 0%, #ec9e38 100%);
-      color: #1d1d1f;
-      box-shadow: 0 4px 14px rgba(236, 158, 56, 0.42);
+      background: var(--gold-grad);
+      color: #171410;
+      box-shadow: 0 5px 16px rgba(214, 180, 124, 0.36);
+      transform: scale(1.06);
     }
 
     .mood-btn.active {
-      background: rgba(248, 206, 70, 0.22);
-      color: #f8ce46;
-      box-shadow: inset 0 0 0 1.5px rgba(248, 206, 70, 0.68);
+      background: rgba(230, 207, 163, 0.18);
+      color: var(--accent-primary);
+      box-shadow: inset 0 0 0 1.5px rgba(230, 207, 163, 0.62);
     }
 
     .spatial-mode-btn svg,
@@ -923,29 +1083,29 @@
     }
 
     .glaze-pebble.selected {
-      transform: scale(1.22);
-      box-shadow: 0 0 0 2px #141520, 0 0 0 3.5px #f8ce46;
+      transform: scale(1.24);
+      box-shadow: 0 0 0 2px #0f1114, 0 0 0 3.5px var(--accent-primary);
     }
 
     .cam-lens-btn {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       border: none;
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 248, 236, 0.26);
       cursor: pointer;
-      transition: all 0.3s var(--ease-apple);
+      transition: all 0.38s var(--ease-spring);
       margin: 0 2px;
     }
 
     .cam-lens-btn:hover {
-      background: rgba(255, 255, 255, 0.62);
-      transform: scale(1.2);
+      background: rgba(255, 250, 242, 0.68);
+      transform: scale(1.25);
     }
 
     .cam-lens-btn.active {
       width: 22px;
-      background: #f8ce46;
+      background: var(--accent-primary);
     }
 
     /* =========================================================================
@@ -1350,6 +1510,12 @@
       background: #efe8da;
     }
 
+    @media (max-width: 880px) {
+      #editorialPlaque {
+        display: none;
+      }
+    }
+
     @media (max-width: 680px) {
       #installationIsland {
         top: 10px;
@@ -1381,6 +1547,7 @@
 <body>
   <div id="canvasContainer"></div>
   <div id="vignetteOverlay"></div>
+  <div id="filmGrainOverlay" aria-hidden="true"></div>
   <canvas id="overlayFxCanvas"></canvas>
 
   <!-- Hidden 1:1 Reference Mochi Frog 9-Angle Turntable & Dispenser Nozzle Assets -->
@@ -1401,16 +1568,32 @@
   <div id="spatialToast" aria-hidden="true"></div>
   <div id="appleHudTooltip" role="tooltip" aria-hidden="true"></div>
 
+  <!-- Editorial Gallery Plaque & Live Tree Sway Telemetry -->
+  <div id="editorialPlaque" role="button" tabindex="0" data-tip="轻点触发Q弹音浪 · 移动或拖拽鼠标控制树木摆动" aria-label="MochiTree Exhibition Plaque">
+    <div class="plaque-top-row">
+      <span class="plaque-serif-title">MochiTree</span>
+      <span class="plaque-edition-tag">Atelier IV</span>
+    </div>
+    <div class="plaque-palette-label" id="plaquePaletteName">松烟香槟 · Pine Smoke &amp; Champagne</div>
+    <div class="plaque-sway-row">
+      <span class="plaque-sway-caption">Sway</span>
+      <div class="plaque-sway-track">
+        <span class="plaque-sway-center"></span>
+        <span id="swayMeterDot"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Left-Edge Haute-Couture Color Symphony Selector -->
   <aside id="couturePaletteDock" aria-label="Haute Color Palettes">
-    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="皇家祖母绿 · Imperial Emerald" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #fff4d2 0%, #ffdf7d 34%, #149968 72%, #e63b60 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="棱镜极光 · Vision Prismatic" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #6ee2ff 32%, #a366ff 68%, #ff63a5 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="绯红鎏金 · Cartier Rouge" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #fff3df 0%, #fbd271 35%, #e63958 72%, #611126 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="冰晶粉钻 · Sakura Rosé" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ffa8cb 38%, #b598ff 74%, #c7527e 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="冰川青金 · Nordic Celadon" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #f2fbff 0%, #52e5c7 38%, #168aad 74%, #0c3b66 100%);"></button>
-    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="京都金箔 · Kyoto Kinpaku" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #fff5e0 0%, #ffe57f 35%, #e65c35 72%, #4eb86b 100%);"></button>
+    <button type="button" class="couture-orb-btn active" data-palette="0" data-tip="松烟香槟 · Pine Smoke & Champagne" aria-label="Imperial Emerald & Champagne" style="background: radial-gradient(circle at 32% 28%, #f7f2e8 0%, #e6cfa3 38%, #356e5e 74%, #102e26 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="1" data-tip="月白钛金 · Lunar Titanium & Pearl" aria-label="VisionOS Prismatic Aurora" style="background: radial-gradient(circle at 32% 28%, #faf8f5 0%, #e5d5bc 36%, #62738a 72%, #1b2330 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="2" data-tip="勃艮第鎏金 · Noir Bordeaux & Doré" aria-label="Cartier Rouge & Gold" style="background: radial-gradient(circle at 32% 28%, #f7efe6 0%, #e3c38d 36%, #8a2d42 74%, #291119 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="3" data-tip="侘寂茶珀 · Wabi-Sabi Matcha & Hinoki" aria-label="Sakura Rose & Diamond" style="background: radial-gradient(circle at 32% 28%, #f4efe4 0%, #dfc08b 36%, #5c6e4e 72%, #21291b 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="4" data-tip="极夜青瓷 · Midnight Celadon & Mist" aria-label="Nordic Glacier & Celadon" style="background: radial-gradient(circle at 32% 28%, #eef4f6 0%, #9ec7cf 38%, #366478 74%, #112736 100%);"></button>
+    <button type="button" class="couture-orb-btn" data-palette="5" data-tip="暮色玫瑰木 · Smoked Rosewood & Cashmere" aria-label="Kyoto Sunset & Kinpaku" style="background: radial-gradient(circle at 32% 28%, #f8f2ee 0%, #e8ccb5 38%, #855869 74%, #2b1c23 100%);"></button>
     <span class="couture-dock-sep" aria-hidden="true"></span>
-    <button type="button" id="autoSymphonyBtn" data-tip="流光交响 · Auto Color Symphony" aria-label="Auto Color Symphony">
+    <button type="button" id="autoSymphonyBtn" data-tip="高定流光轮转 · Auto Color Symphony" aria-label="Auto Color Symphony" style="background: conic-gradient(from 45deg, #e6cfa3, #6e9c8d, #8395ab, #8a2d42, #c27f5e, #e6cfa3);">
       <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/></svg>
     </button>
   </aside>
@@ -1575,18 +1758,23 @@
       <input id="wiggleSlider" type="range" min="10" max="100" value="72" class="apple-slider" aria-label="Tempo" />
     </div>
 
-    <div class="slider-icon-row">
+    <div class="slider-icon-row" data-tip="星芒折射光度 · Brilliance">
       <svg viewBox="0 0 24 24"><polygon points="12 2 14.6 9.4 22 12 14.6 14.6 12 22 9.4 14.6 2 12 9.4 9.4 12 2"/></svg>
-      <input id="shimmerSlider" type="range" min="20" max="100" value="86" class="apple-slider" aria-label="Prismatic Brilliance" />
+      <input id="shimmerSlider" type="range" min="20" max="100" value="84" class="apple-slider" aria-label="Prismatic Brilliance" />
+    </div>
+
+    <div class="slider-icon-row" data-tip="鼠标控树摆动柔韧度 · Tree Sway">
+      <svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 3c-2.5 3.5-5 6-5 9a5 5 0 0 0 10 0c0-3-2.5-5.5-5-9z"/><path d="M4 13c2-2 4-2 6 0"/></svg>
+      <input id="swaySlider" type="range" min="15" max="140" value="95" class="apple-slider" aria-label="Tree Sway Flexibility" />
     </div>
 
     <div class="aurora-swatch-row">
-      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="皇家祖母绿" aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #0b5d42, #ffdf7d, #e63b60);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="棱镜极光" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1ec8b6, #a366ff, #ff63a5);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="绯红鎏金" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #8c1836, #e63958, #fbd271);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="冰晶粉钻" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #c7527e, #ffa8cb, #b598ff);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="冰川青金" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #0c3b66, #52e5c7, #ffe699);"></button>
-      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="京都金箔" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #e65c35, #ffe57f, #4eb86b);"></button>
+      <button type="button" class="aurora-swatch-btn active" data-aurora="0" data-tip="松烟香槟" aria-label="Imperial Emerald" style="background: linear-gradient(135deg, #102e26, #6e9c8d, #e6cfa3);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="1" data-tip="月白钛金" aria-label="Vision Prismatic" style="background: linear-gradient(135deg, #1b2330, #8395ab, #e5d5bc);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="2" data-tip="勃艮第鎏金" aria-label="Cartier Rouge" style="background: linear-gradient(135deg, #291119, #8a2d42, #e3c38d);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="3" data-tip="侘寂茶珀" aria-label="Sakura Rose" style="background: linear-gradient(135deg, #21291b, #657856, #dfc08b);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="4" data-tip="极夜青瓷" aria-label="Nordic Celadon" style="background: linear-gradient(135deg, #112736, #497c8f, #e3d5ba);"></button>
+      <button type="button" class="aurora-swatch-btn" data-aurora="5" data-tip="暮色玫瑰木" aria-label="Kyoto Kinpaku" style="background: linear-gradient(135deg, #2b1c23, #8f586b, #e8ccb5);"></button>
     </div>
 
     <div class="weather-pill-grid">
@@ -1982,10 +2170,10 @@
       ];
 
       const GLAZE_TINTS = {
-        classic: null,
-        matcha:  { color: '#65c47b', alpha: 0.30, lid: '#a5df86' },
-        cocoa:   { color: '#b56e33', alpha: 0.28, lid: '#e0b356' },
-        berry:   { color: '#e57b96', alpha: 0.30, lid: '#f6b4a0' }
+        classic: { color: '#f5e4c3', alpha: 0.11, lid: '#f7e589' },
+        matcha:  { color: '#78ad83', alpha: 0.32, lid: '#a5cf9e' },
+        cocoa:   { color: '#ad7344', alpha: 0.30, lid: '#d9ab6c' },
+        berry:   { color: '#cf7c91', alpha: 0.30, lid: '#ebaab7' }
       };
 
       const turnImgEls = [
@@ -2129,64 +2317,64 @@
 
       const HAUTE_PALETTES = [
         {
-          name: 'Imperial Emerald & Champagne',
-          skyTop: '#040712', skyMid: '#0a1824', auroraA: '#ffdf7d', auroraB: '#2ce09b', auroraC: '#f46d85',
-          foliage: ['#074733', '#159e6c', '#72ebba', '#ffe082', '#f2647d', '#fff7eb'],
-          ribbons: ['#ffe082', '#6ee7b7', '#f4937a'],
-          jewels: ['#e63958', '#ffdf7d', '#18b87a', '#f59b82', '#5294ff', '#fff7eb'],
-          lakeGlow: '#ffdf7d', lakeSecondary: '#2ce09b', starCore: '#fff6c4', starEmissive: '#ffcf54',
-          uiAccent: '#ffdf7d', uiSecondary: '#6ee7b7', uiTertiary: '#f46d85',
-          swatches: ['#0B5D42', '#18A873', '#FFDF7D', '#E63958', '#FFF6EA']
+          name: '松烟香槟 · Pine Smoke & Champagne',
+          skyTop: '#050809', skyMid: '#0d1616', auroraA: '#e6cfa3', auroraB: '#3d6e61', auroraC: '#c7876d',
+          foliage: ['#102e26', '#245245', '#6e9c8d', '#ebd4a7', '#d1886f', '#f7f2e8'],
+          ribbons: ['#ebd4a7', '#8cb5a6', '#dba088'],
+          jewels: ['#b84a58', '#ebd4a7', '#356e5e', '#d6987c', '#7c95ab', '#f7f2e8'],
+          lakeGlow: '#e6cfa3', lakeSecondary: '#477a6c', starCore: '#fcf6e8', starEmissive: '#e0be82',
+          uiAccent: '#e6cfa3', uiSecondary: '#8cb5a6', uiTertiary: '#d1886f',
+          swatches: ['#102E26', '#356E5E', '#E6CFA3', '#B84A58', '#F7F2E8']
         },
         {
-          name: 'VisionOS Prismatic Aurora',
-          skyTop: '#05061a', skyMid: '#121538', auroraA: '#29f0d4', auroraB: '#a366ff', auroraC: '#ff63a5',
-          foliage: ['#162c70', '#1cc9b8', '#6ee2ff', '#b37aff', '#ff6ea8', '#fff0b3'],
-          ribbons: ['#6ee2ff', '#c084fc', '#ff7ab6'],
-          jewels: ['#38bdf8', '#c084fc', '#ff6ea8', '#2dd4bf', '#fde047', '#f8fafc'],
-          lakeGlow: '#5eead4', lakeSecondary: '#c084fc', starCore: '#f0f9ff', starEmissive: '#818cf8',
-          uiAccent: '#6ee2ff', uiSecondary: '#c084fc', uiTertiary: '#ff6ea8',
-          swatches: ['#162C70', '#29F0D4', '#A366FF', '#FF63A5', '#FFF0B3']
+          name: '月白钛金 · Lunar Titanium & Pearl',
+          skyTop: '#06070b', skyMid: '#11141d', auroraA: '#e5d5bc', auroraB: '#62738a', auroraC: '#a88d9c',
+          foliage: ['#1b2330', '#384659', '#8395ab', '#eadbc2', '#bfa0ae', '#f5f4f0'],
+          ribbons: ['#eadbc2', '#9fb0c4', '#cbb0bc'],
+          jewels: ['#8f9fb3', '#eadbc2', '#4c5d73', '#bfa0ae', '#d4c5ae', '#f7f6f2'],
+          lakeGlow: '#e5d5bc', lakeSecondary: '#6c7f99', starCore: '#faf8f5', starEmissive: '#dec9a8',
+          uiAccent: '#e5d5bc', uiSecondary: '#9fb0c4', uiTertiary: '#bfa0ae',
+          swatches: ['#1B2330', '#4C5D73', '#9FB0C4', '#E5D5BC', '#F5F4F0']
         },
         {
-          name: 'Cartier Rouge & Antique Gold',
-          skyTop: '#10050b', skyMid: '#230c18', auroraA: '#fbd271', auroraB: '#e63956', auroraC: '#f08c4b',
-          foliage: ['#0f4733', '#8c1836', '#e63958', '#fbd271', '#f49368', '#fff3df'],
-          ribbons: ['#fbd271', '#ff5c77', '#f4a261'],
-          jewels: ['#d91e41', '#fbd271', '#f49368', '#9e1938', '#fff3df', '#19875c'],
-          lakeGlow: '#fbd271', lakeSecondary: '#e63958', starCore: '#fff3cc', starEmissive: '#f5b841',
-          uiAccent: '#fbd271', uiSecondary: '#ff6b85', uiTertiary: '#f49368',
-          swatches: ['#611126', '#E63958', '#FBD271', '#F49368', '#0F4733']
+          name: '勃艮第鎏金 · Noir Bordeaux & Doré',
+          skyTop: '#0b0507', skyMid: '#1a0c11', auroraA: '#e3c38d', auroraB: '#8a2d42', auroraC: '#c47d62',
+          foliage: ['#291119', '#5e1f2e', '#a85263', '#e6c893', '#cf896e', '#f7efe6'],
+          ribbons: ['#e6c893', '#bf697a', '#d99a7e'],
+          jewels: ['#96263c', '#e6c893', '#cf896e', '#591624', '#f7efe6', '#3b5449'],
+          lakeGlow: '#e3c38d', lakeSecondary: '#8a2d42', starCore: '#fbf2e3', starEmissive: '#deb878',
+          uiAccent: '#e3c38d', uiSecondary: '#c46c7d', uiTertiary: '#cf896e',
+          swatches: ['#291119', '#7A2437', '#E3C38D', '#CF896E', '#F7EFE6']
         },
         {
-          name: 'Sakura Rosé & Frosted Diamond',
-          skyTop: '#0f091a', skyMid: '#211532', auroraA: '#ffa8cb', auroraB: '#b598ff', auroraC: '#ffe299',
-          foliage: ['#3b2357', '#c7527e', '#ffa8cb', '#b598ff', '#ffe299', '#ffffff'],
-          ribbons: ['#ffc2dc', '#c4b5fd', '#ffe8a3'],
-          jewels: ['#f472b6', '#c084fc', '#fde68a', '#fda4af', '#ffffff', '#6ee7b7'],
-          lakeGlow: '#ffa8cb', lakeSecondary: '#b598ff', starCore: '#fff5fa', starEmissive: '#f9a8d4',
-          uiAccent: '#ffb3d1', uiSecondary: '#c4b5fd', uiTertiary: '#ffe299',
-          swatches: ['#3B2357', '#C7527E', '#FFA8CB', '#B598FF', '#FFFFFF']
+          name: '侘寂茶珀 · Wabi-Sabi Matcha & Hinoki',
+          skyTop: '#080906', skyMid: '#151610', auroraA: '#dfc08b', auroraB: '#5c6e4e', auroraC: '#b87656',
+          foliage: ['#21291b', '#445439', '#869977', '#e3c591', '#c27f5e', '#f4efe4'],
+          ribbons: ['#e3c591', '#9aad8b', '#cc9274'],
+          jewels: ['#b86f4c', '#e3c591', '#536646', '#cfa47e', '#869977', '#f4efe4'],
+          lakeGlow: '#dfc08b', lakeSecondary: '#657856', starCore: '#faf4e6', starEmissive: '#d9b477',
+          uiAccent: '#dfc08b', uiSecondary: '#9aad8b', uiTertiary: '#c27f5e',
+          swatches: ['#21291B', '#536646', '#9AAD8B', '#DFC08B', '#C27F5E']
         },
         {
-          name: 'Nordic Glacier & Celadon',
-          skyTop: '#030c1a', skyMid: '#0b213b', auroraA: '#52e5c7', auroraB: '#5ec8ff', auroraC: '#ffe89e',
-          foliage: ['#0c3b66', '#168aad', '#52e5c7', '#8ce0ff', '#ffe699', '#f2fbff'],
-          ribbons: ['#7dd3fc', '#5eead4', '#fde68a'],
-          jewels: ['#38bdf8', '#2dd4bf', '#e0f2fe', '#818cf8', '#fde68a', '#0284c7'],
-          lakeGlow: '#52e5c7', lakeSecondary: '#5ec8ff', starCore: '#f0f9ff', starEmissive: '#5eead4',
-          uiAccent: '#5eead4', uiSecondary: '#7dd3fc', uiTertiary: '#ffe699',
-          swatches: ['#0C3B66', '#168AAD', '#52E5C7', '#8CE0FF', '#FFE699']
+          name: '极夜青瓷 · Midnight Celadon & Mist',
+          skyTop: '#04080d', skyMid: '#0b1722', auroraA: '#82b5bf', auroraB: '#487688', auroraC: '#dfd0b4',
+          foliage: ['#112736', '#264d61', '#6999a6', '#e3d5ba', '#8c99ba', '#eef4f6'],
+          ribbons: ['#99c4cc', '#e3d5ba', '#9ba6c4'],
+          jewels: ['#497c8f', '#e3d5ba', '#76a8b5', '#8c99ba', '#eef4f6', '#224759'],
+          lakeGlow: '#82b5bf', lakeSecondary: '#dfd0b4', starCore: '#f2f7f9', starEmissive: '#9ec7cf',
+          uiAccent: '#9ec7cf', uiSecondary: '#e3d5ba', uiTertiary: '#9ba6c4',
+          swatches: ['#112736', '#264D61', '#76A8B5', '#E3D5BA', '#EEF4F6']
         },
         {
-          name: 'Kyoto Sunset & Kinpaku',
-          skyTop: '#100906', skyMid: '#24150e', auroraA: '#ffe57f', auroraB: '#e65c35', auroraC: '#56b86c',
-          foliage: ['#1b4d30', '#56b86c', '#e65c35', '#f7a738', '#ffe57f', '#fff5e0'],
-          ribbons: ['#ffe57f', '#fb923c', '#6ee7b7'],
-          jewels: ['#ea580c', '#facc15', '#4ade80', '#f43f5e', '#fffbeb', '#c2410c'],
-          lakeGlow: '#fbbf24', lakeSecondary: '#e65c35', starCore: '#fff7d6', starEmissive: '#f59e0b',
-          uiAccent: '#ffe57f', uiSecondary: '#fb923c', uiTertiary: '#56b86c',
-          swatches: ['#1B4D30', '#56B86C', '#E65C35', '#F7A738', '#FFE57F']
+          name: '暮色玫瑰木 · Smoked Rosewood & Cashmere',
+          skyTop: '#090709', skyMid: '#181116', auroraA: '#e8ccb5', auroraB: '#855869', auroraC: '#c9a88d',
+          foliage: ['#2b1c23', '#593b48', '#9e7684', '#ebd0ba', '#cfb095', '#f8f2ee'],
+          ribbons: ['#ebd0ba', '#b88f9d', '#d9be9f'],
+          jewels: ['#8f586b', '#ebd0ba', '#b88998', '#c9a589', '#f8f2ee', '#543843'],
+          lakeGlow: '#e8ccb5', lakeSecondary: '#946577', starCore: '#fcf6f2', starEmissive: '#e3bfa3',
+          uiAccent: '#e8ccb5', uiSecondary: '#c299a7', uiTertiary: '#cfb095',
+          swatches: ['#2B1C23', '#6E4857', '#B88998', '#E8CCB5', '#F8F2EE']
         }
       ];
 
@@ -2199,14 +2387,20 @@
         glazeEdition: 'classic',
         bounciness: 0.82,
         wiggleTempo: 0.72,
+        swayFlexibility: 0.95,
 
         heartBlend: 0,
+        heartVel: 0,
         scatterBlend: 0,
+        scatterVel: 0,
         nebulaBlend: 0,
+        nebulaVel: 0,
         vortexBlend: 0,
+        vortexVel: 0,
 
         gatherActive: false,
         gatherBlend: 0,
+        gatherVel: 0,
         sitPovActive: false,
         sitPovBlend: 0,
         sitLookYaw: 0,
@@ -2214,23 +2408,49 @@
 
         lensIdx: 0,
         camDistCur: 11.0,
+        camDistVel: 0.0,
         camYCur: 3.65,
+        camYVel: 0.0,
         lookYCur: 3.65,
+        lookYVel: 0.0,
+        fovSpringOffset: 0.0,
+        fovSpringVel: 0.0,
 
         yaw: 0.0,
-        yawVel: 0.0020,
+        yawTarget: 0.0,
+        yawVel: 0.0016,
+        yawSpringVel: 0.0,
         pitchOffset: 0.0,
+        pitchVel: 0.0,
         targetPitchOffset: 0.0,
+
+        // Multi-Order Mouse-Controlled Cantilever Tree Sway Physics
+        treeBendX: 0.0,
+        treeBendVelX: 0.0,
+        treeWhipX: 0.0,
+        treeWhipVelX: 0.0,
+        treeBendZ: 0.0,
+        treeBendVelZ: 0.0,
+        isBendingTree: false,
+        dragBendOffset: 0.0,
 
         pointerNormX: 0,
         pointerNormY: 0,
+        prevPointerNormX: 0,
+        prevPointerNormY: 0,
+        pointerVelX: 0,
+        pointerVelY: 0,
+        pointerActiveClock: 0,
         smoothLookX: 0,
         smoothLookY: 0,
         blinkAmount: 0,
         nextBlinkAt: 2.0,
 
         leverPull: 0,
+        leverVel: 0,
         isDraggingLever: false,
+        slideGatherPos: 0,
+        slideGatherVel: 0,
         nozzleVis: 0,
 
         weatherMode: 0,
@@ -2238,7 +2458,7 @@
         globeAlpha: 0,
         auroraIdx: 0,
         auroraBoost: 0,
-        shimmerIntensity: 0.86,
+        shimmerIntensity: 0.84,
         autoSymphony: false,
         symphonyClock: 0,
 
@@ -2265,6 +2485,7 @@
       const overlayCtx = overlayCanvas.getContext('2d');
 
       const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0d1616, 0.016);
       const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
       camera.position.set(0, 3.65, 11.0);
 
@@ -2277,7 +2498,7 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 1.02;
       container.appendChild(renderer.domElement);
 
       const worldPivot = new THREE.Group();
@@ -2407,20 +2628,23 @@
         uRippleCenters: { value: rippleCenters },
         uRippleTimes: { value: rippleTimes },
         uLakeGlowA: { value: new THREE.Color(initPal.lakeGlow) },
-        uLakeGlowB: { value: new THREE.Color(initPal.lakeSecondary) }
+        uLakeGlowB: { value: new THREE.Color(initPal.lakeSecondary) },
+        uSwaySpotX: { value: 0.0 }
       };
 
       const iceMirror = new THREE.Mesh(
-        new THREE.CircleGeometry(28, 84),
+        new THREE.CircleGeometry(28, 96),
         new THREE.ShaderMaterial({
           transparent: true,
           depthWrite: false,
           uniforms: iceUniforms,
           vertexShader: `
             varying vec2 vWorldXZ;
+            varying vec3 vWorldPos;
             void main() {
               vec4 wp = modelMatrix * vec4(position, 1.0);
               vWorldXZ = wp.xz;
+              vWorldPos = wp.xyz;
               gl_Position = projectionMatrix * viewMatrix * wp;
             }
           `,
@@ -2430,31 +2654,39 @@
             uniform float uRippleTimes[5];
             uniform vec3 uLakeGlowA;
             uniform vec3 uLakeGlowB;
+            uniform float uSwaySpotX;
             varying vec2 vWorldXZ;
+            varying vec3 vWorldPos;
             void main() {
               float r = length(vWorldXZ);
-              float edgeFade = 1.0 - smoothstep(10.5, 26.5, r);
-              vec3 baseCol = vec3(0.035, 0.048, 0.095);
+              float edgeFade = 1.0 - smoothstep(10.0, 26.5, r);
+              vec3 viewDir = normalize(cameraPosition - vWorldPos);
+              float fresnel = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 3.2);
+
+              vec3 baseCol = vec3(0.024, 0.032, 0.042);
 
               float angle = atan(vWorldXZ.y, vWorldXZ.x);
-              float caustic = sin(angle * 8.0 + uTime * 0.45) * sin(r * 2.2 - uTime * 0.6) * 0.5 + 0.5;
-              float centerPool = exp(-r * r * 0.065) * 0.28;
-              float outerPool = exp(-r * r * 0.018) * 0.11 * caustic;
+              float silkGrooves = sin(r * 16.0 - uTime * 0.35) * 0.5 + 0.5;
+              float caustic = sin(angle * 6.0 + uTime * 0.32) * sin(r * 1.9 - uTime * 0.48) * 0.5 + 0.5;
+
+              vec2 shiftedPool = vWorldXZ - vec2(uSwaySpotX * 0.85, 0.0);
+              float centerPool = exp(-dot(shiftedPool, shiftedPool) * 0.075) * 0.24;
+              float outerPool = exp(-r * r * 0.018) * (0.07 + 0.04 * silkGrooves) * caustic;
 
               vec3 ringSum = vec3(0.0);
               for (int i = 0; i < 5; i++) {
                 float age = uTime - uRippleTimes[i];
-                if (age > 0.0 && age < 4.6) {
+                if (age > 0.0 && age < 4.8) {
                   float d = length(vWorldXZ - uRippleCenters[i]);
-                  float radius = age * 2.55;
-                  float band = exp(-pow((d - radius) * 3.5, 2.0)) * (1.0 - age / 4.6);
-                  ringSum += mix(uLakeGlowA, uLakeGlowB, clamp(age * 0.3, 0.0, 1.0)) * band * 0.62;
+                  float radius = age * 2.45;
+                  float band = exp(-pow((d - radius) * 3.8, 2.0)) * (1.0 - age / 4.8);
+                  ringSum += mix(uLakeGlowA, uLakeGlowB, clamp(age * 0.28, 0.0, 1.0)) * band * 0.54;
                 }
               }
 
-              vec3 col = baseCol + uLakeGlowA * centerPool + uLakeGlowB * outerPool + ringSum;
-              float alpha = (0.76 + length(ringSum) * 0.35) * edgeFade;
-              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.93));
+              vec3 col = baseCol + uLakeGlowA * centerPool + uLakeGlowB * (outerPool + fresnel * 0.08) + ringSum;
+              float alpha = (0.78 + fresnel * 0.14 + length(ringSum) * 0.32) * edgeFade;
+              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.94));
             }
           `
         })
@@ -2480,48 +2712,59 @@
       treeGroup.add(pedestalGroup);
 
       const plinthMat = new THREE.MeshStandardMaterial({
-        color: 0x121521,
-        metalness: 0.72,
-        roughness: 0.24
+        color: 0x0e1013,
+        metalness: 0.68,
+        roughness: 0.28
       });
       const brassTrimMat = new THREE.MeshStandardMaterial({
-        color: 0xffdf7d,
-        emissive: 0xd99b26,
-        emissiveIntensity: 0.28,
+        color: 0xe6cfa3,
+        emissive: 0x9e7b47,
+        emissiveIntensity: 0.22,
         metalness: 0.88,
-        roughness: 0.18
+        roughness: 0.20
       });
 
-      const baseDiscOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.78, 0.08, 64), plinthMat);
+      const baseDiscOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.64, 1.82, 0.08, 72), plinthMat);
       baseDiscOuter.position.y = 0.04;
       pedestalGroup.add(baseDiscOuter);
 
-      const baseDiscInner = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.26, 0.11, 64), plinthMat);
+      const baseDiscInner = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.26, 0.11, 72), plinthMat);
       baseDiscInner.position.y = 0.11;
       pedestalGroup.add(baseDiscInner);
 
-      const trimRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.63, 0.016, 12, 72), brassTrimMat);
+      const trimRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.013, 12, 72), brassTrimMat);
       trimRing1.rotation.x = Math.PI * 0.5;
       trimRing1.position.y = 0.082;
       pedestalGroup.add(trimRing1);
 
-      const trimRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.13, 0.018, 12, 64), brassTrimMat);
+      const trimRing2 = new THREE.Mesh(new THREE.TorusGeometry(1.13, 0.015, 12, 64), brassTrimMat);
       trimRing2.rotation.x = Math.PI * 0.5;
       trimRing2.position.y = 0.168;
       pedestalGroup.add(trimRing2);
 
+      // Multi-segment Flexible Trunk Geometry for Organic Cantilever Tree Sway
+      const trunkGeo = new THREE.CylinderGeometry(0.048, 0.25, TREE_HEIGHT * 0.88, 16, 28);
+      trunkGeo.translate(0, TREE_BASE_Y + TREE_HEIGHT * 0.44, 0);
+      const trunkRestPositions = new Float32Array(trunkGeo.attributes.position.array);
       const trunkMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.05, 0.26, TREE_HEIGHT * 0.88, 16),
+        trunkGeo,
         new THREE.MeshStandardMaterial({
-          color: 0x3b281c,
-          emissive: 0x5c3818,
-          emissiveIntensity: 0.25,
-          roughness: 0.65,
-          metalness: 0.25
+          color: 0x2e2118,
+          emissive: 0x4a301a,
+          emissiveIntensity: 0.20,
+          roughness: 0.62,
+          metalness: 0.24
         })
       );
-      trunkMesh.position.y = TREE_BASE_Y + TREE_HEIGHT * 0.44;
       pedestalGroup.add(trunkMesh);
+
+      // Invisible Soft-Body Canopy Collider for Direct Mouse Grab-and-Bend Slingshot
+      const treeCanopyHitMesh = new THREE.Mesh(
+        new THREE.ConeGeometry(TREE_BASE_RADIUS * 0.92, TREE_HEIGHT * 0.96, 16),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      treeCanopyHitMesh.position.set(0, TREE_BASE_Y + TREE_HEIGHT * 0.48, 0);
+      treeGroup.add(treeCanopyHitMesh);
 
       // Warm Subsurface Heart-Glow Sprites along the Spine of the Tree
       const coreGlowSprites = [];
@@ -2531,12 +2774,14 @@
           map: k % 2 === 0 ? warmGlowTex : roseGlowTex,
           color: new THREE.Color(initPal.foliage[k % 2 === 0 ? 3 : 4]),
           transparent: true,
-          opacity: 0.26 * (1.0 - hk * 0.42),
+          opacity: 0.22 * (1.0 - hk * 0.42),
           blending: THREE.AdditiveBlending,
           depthWrite: false
         }));
-        const radScale = lerp(3.4, 1.15, hk);
-        sp.position.set(0, TREE_BASE_Y + hk * TREE_HEIGHT, 0);
+        const radScale = lerp(3.3, 1.12, hk);
+        const baseY = TREE_BASE_Y + hk * TREE_HEIGHT;
+        sp.position.set(0, baseY, 0);
+        sp.userData.baseY = baseY;
         sp.scale.set(radScale, radScale * 0.85, 1);
         treeGroup.add(sp);
         coreGlowSprites.push(sp);
@@ -2551,7 +2796,9 @@
         uScatter: { value: 0 },
         uNebula: { value: 0 },
         uVortex: { value: 0 },
-        uShimmer: { value: 0.86 },
+        uShimmer: { value: 0.84 },
+        uBendVec: { value: new THREE.Vector2(0, 0) },
+        uWhipVec: { value: new THREE.Vector2(0, 0) },
         uPal0: { value: new THREE.Color(initPal.foliage[0]) },
         uPal1: { value: new THREE.Color(initPal.foliage[1]) },
         uPal2: { value: new THREE.Color(initPal.foliage[2]) },
@@ -2686,6 +2933,8 @@
             uniform float uNebula;
             uniform float uVortex;
             uniform float uShimmer;
+            uniform vec2 uBendVec;
+            uniform vec2 uWhipVec;
             uniform vec3 uPal0;
             uniform vec3 uPal1;
             uniform vec3 uPal2;
@@ -2723,6 +2972,13 @@
                 float beat = 1.0 + sin(uTime * 7.1) * 0.045 * uHeart;
                 p.xy = (p.xy - vec2(0.0, 3.9)) * beat + vec2(0.0, 3.9);
               }
+
+              // Mouse-Controlled Elastic Cantilever Tree Sway + Whip Harmonic
+              float hBend = clamp((p.y - 0.18) / 7.15, 0.0, 1.25);
+              float radialFluff = 1.0 + length(p.xz) * 0.065;
+              vec2 swayShift = (uBendVec * pow(hBend, 1.50) + uWhipVec * pow(hBend, 2.55)) * radialFluff;
+              p.xz += swayShift;
+              p.y -= 0.13 * dot(swayShift, swayShift) * hBend;
 
               // Gentle organic pine-bough breathing + spiral shimmer wave
               float spiralWave = sin(p.y * 2.2 - uTime * 2.1 + atan(p.x, p.z) * 2.0) * 0.5 + 0.5;
@@ -2865,8 +3121,10 @@
         const uniforms = {
           uTime: { value: 0 },
           uColor: { value: new THREE.Color(colorHex) },
-          uAccent: { value: new THREE.Color(0xffffff) },
-          uOpacity: { value: 0.56 }
+          uAccent: { value: new THREE.Color(0xfaf5eb) },
+          uOpacity: { value: 0.52 },
+          uBendVec: { value: new THREE.Vector2(0, 0) },
+          uWhipVec: { value: new THREE.Vector2(0, 0) }
         };
         ribbonUniformsList.push(uniforms);
         const mat = new THREE.ShaderMaterial({
@@ -2875,10 +3133,17 @@
           blending: THREE.AdditiveBlending,
           uniforms,
           vertexShader: `
+            uniform vec2 uBendVec;
+            uniform vec2 uWhipVec;
             varying vec2 vUv;
             void main() {
               vUv = uv;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              vec3 p = position;
+              float hBend = clamp((p.y - 0.18) / 7.15, 0.0, 1.25);
+              vec2 swayShift = uBendVec * pow(hBend, 1.50) + uWhipVec * pow(hBend, 2.55);
+              p.xz += swayShift;
+              p.y -= 0.13 * dot(swayShift, swayShift) * hBend;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
             }
           `,
           fragmentShader: `
@@ -2916,6 +3181,7 @@
         fairyPearlPos[i * 3 + 1] = pt.y;
         fairyPearlPos[i * 3 + 2] = pt.z * 1.03;
       }
+      const fairyPearlRestPos = new Float32Array(fairyPearlPos);
       fairyPearlGeo.setAttribute('position', new THREE.BufferAttribute(fairyPearlPos, 3));
       const fairyPearlMat = new THREE.PointsMaterial({
         size: 0.20,
@@ -3990,8 +4256,9 @@
       window.addEventListener('pointerup', () => {
         if (slidingGather) {
           slidingGather = false;
-          slideThumb.style.transform = 'translateX(0px)';
-          slideFill.style.width = '0%';
+          const m = /translateX\(([\d.]+)px\)/.exec(slideThumb.style.transform || '');
+          state.slideGatherPos = m ? parseFloat(m[1]) : 0;
+          state.slideGatherVel = -120;
         }
       });
 
@@ -4126,6 +4393,16 @@
         const rheologyPath = document.getElementById('rheologyWavePath');
         if (rheologyPath) rheologyPath.setAttribute('stroke', pal.uiAccent);
 
+        const plaqueLabel = document.getElementById('plaquePaletteName');
+        if (plaqueLabel) plaqueLabel.textContent = pal.name;
+
+        const vigEl = document.getElementById('vignetteOverlay');
+        if (vigEl) {
+          vigEl.style.background =
+            `radial-gradient(ellipse 60% 52% at 50% 44%, ${pal.uiAccent}12 0%, transparent 68%), ` +
+            `radial-gradient(ellipse 96% 92% at 50% 50%, transparent 46%, rgba(3, 5, 8, 0.74) 100%)`;
+        }
+
         document.querySelectorAll('.aurora-swatch-btn').forEach((b) => {
           b.classList.toggle('active', parseInt(b.dataset.aurora || '0', 10) === safeIdx);
         });
@@ -4186,6 +4463,44 @@
           foliageUniforms.uShimmer.value = state.shimmerIntensity;
         });
       }
+
+      const swaySlider = document.getElementById('swaySlider');
+      if (swaySlider) {
+        swaySlider.addEventListener('input', (e) => {
+          state.swayFlexibility = clamp(parseInt(e.target.value, 10) / 100, 0.15, 1.4);
+          state.treeBendVelX += (Math.random() > 0.5 ? 1 : -1) * 1.6 * state.swayFlexibility;
+          state.treeWhipVelX += (Math.random() > 0.5 ? 1 : -1) * 2.2 * state.swayFlexibility;
+        });
+      }
+
+      const editorialPlaque = document.getElementById('editorialPlaque');
+      if (editorialPlaque) {
+        const onPlaqueActivate = (e) => {
+          e.stopPropagation();
+          wakeUI();
+          SoundEngine.unlockAndEnable();
+          const dir = state.treeBendX >= 0 ? -1 : 1;
+          state.treeBendVelX += dir * 4.8 * state.swayFlexibility;
+          state.treeWhipVelX += dir * 6.4 * state.swayFlexibility;
+          triggerMochiDominoWave();
+        };
+        editorialPlaque.addEventListener('click', onPlaqueActivate);
+        editorialPlaque.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onPlaqueActivate(e);
+          }
+        });
+      }
+
+      // Tactile Jelly Micro-Bounce on Button Clicks
+      document.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.remove('jelly-pop');
+          void btn.offsetWidth;
+          btn.classList.add('jelly-pop');
+        });
+      });
 
       // Apple visionOS Floating Micro-HUD Tooltip Wiring
       const hudTipEl = document.getElementById('appleHudTooltip');
@@ -4563,13 +4878,13 @@
         const ctx = out.getContext('2d');
 
         const bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#fcfaf5');
-        bg.addColorStop(1, '#ede4d2');
+        bg.addColorStop(0, '#f7f3eb');
+        bg.addColorStop(1, '#e8dfd0');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
         ctx.save();
-        const ix = 54, iy = 54, iw = W - 108, ih = H - 196, ir = 32;
+        const ix = 54, iy = 54, iw = W - 108, ih = H - 220, ir = 26;
         ctx.beginPath();
         ctx.moveTo(ix + ir, iy);
         ctx.arcTo(ix + iw, iy, ix + iw, iy + ih, ir);
@@ -4585,14 +4900,19 @@
         ctx.drawImage(srcCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
         ctx.restore();
 
-        // 5 Signature Haute-Couture Palette Dots synced with active Color World
         const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
-        const swatches = activePal.swatches || ['#0B5D42', '#18A873', '#FFDF7D', '#E63958', '#FFF6EA'];
-        const startX = W * 0.5 - ((swatches.length - 1) * 44) * 0.5;
+        ctx.fillStyle = '#241f19';
+        ctx.font = 'italic 500 28px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('MochiTree — Spatial Soft-Body Atelier', W * 0.5, H - 110);
+
+        // 5 Signature Haute-Couture Palette Dots synced with active Color World
+        const swatches = activePal.swatches || ['#102E26', '#356E5E', '#E6CFA3', '#B84A58', '#F7F2E8'];
+        const startX = W * 0.5 - ((swatches.length - 1) * 40) * 0.5;
         swatches.forEach((hex, idx) => {
           ctx.fillStyle = hex;
           ctx.beginPath();
-          ctx.arc(startX + idx * 44, H - 76, 12, 0, Math.PI * 2);
+          ctx.arc(startX + idx * 40, H - 62, 10.5, 0, Math.PI * 2);
           ctx.fill();
         });
 
@@ -4710,11 +5030,35 @@
       const cursorTrail = [];
       let lastHoveredMochi = null;
 
+      let lastMoveStamp = performance.now();
+
       function updateNDC(clientX, clientY) {
-        pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
-        pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
-        state.pointerNormX = pointerNDC.x;
-        state.pointerNormY = pointerNDC.y;
+        const now = performance.now();
+        const dtMs = Math.max(8, now - lastMoveStamp);
+        lastMoveStamp = now;
+
+        const nx = (clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        const ny = -(clientY / Math.max(1, window.innerHeight)) * 2 + 1;
+        const instVx = clamp(((nx - state.pointerNormX) / dtMs) * 1000, -14, 14);
+        const instVy = clamp(((ny - state.pointerNormY) / dtMs) * 1000, -14, 14);
+
+        state.pointerVelX = lerp(state.pointerVelX, instVx, 0.45);
+        state.pointerVelY = lerp(state.pointerVelY, instVy, 0.45);
+        state.pointerNormX = nx;
+        state.pointerNormY = ny;
+        state.pointerActiveClock = 2.6;
+
+        pointerNDC.x = nx;
+        pointerNDC.y = ny;
+
+        // Aerodynamic Cursor Wind Coupling: moving mouse left/right whips the tree elastically!
+        if (!state.draggedMochi && !state.sitPovActive && state.swayFlexibility > 0.05) {
+          const nearCanopyBoost = (Math.abs(nx) < 0.52 && ny > -0.65 && ny < 0.78) ? 1.55 : 0.85;
+          const whipGain = instVx * 0.022 * state.swayFlexibility * nearCanopyBoost;
+          state.treeBendVelX = clamp(state.treeBendVelX + whipGain, -9.5, 9.5);
+          state.treeWhipVelX = clamp(state.treeWhipVelX + whipGain * 1.45, -13.0, 13.0);
+          state.treeBendVelZ = clamp(state.treeBendVelZ - instVy * 0.008 * state.swayFlexibility, -4.0, 4.0);
+        }
       }
 
       container.addEventListener('pointerdown', (e) => {
@@ -4742,10 +5086,19 @@
             camera.getWorldDirection(camDir);
             dragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), wp);
             picked.dragLocalTarget.copy(picked.curPos);
-            picked.squishVel -= 3.2;
+            picked.squishVel -= 3.6;
             SoundEngine.playFoley('extrude');
             container.classList.add('dragging');
             return;
+          }
+        }
+
+        // Check if grabbing the Tree Canopy directly to pull-bend & slingshot-sway!
+        if (state.spatialMode === 'tree' && !state.sitPovActive) {
+          const canopyHits = raycaster.intersectObject(treeCanopyHitMesh, false);
+          if (canopyHits.length > 0) {
+            state.isBendingTree = true;
+            state.dragBendOffset = state.treeBendX;
           }
         }
 
@@ -4784,10 +5137,20 @@
           if (state.sitPovActive) {
             state.sitLookYaw = clamp(state.sitLookYaw - dx * 0.0045, -1.35, 1.35);
             state.sitLookPitch = clamp(state.sitLookPitch - dy * 0.0038, -0.15, 0.88);
+          } else if (state.isBendingTree) {
+            // Direct Elastic Tree Pull-Bend + Gentle 3D Parallax Orbit!
+            const rawPull = state.dragBendOffset + (dx / Math.max(320, window.innerWidth)) * 5.2 * state.swayFlexibility;
+            state.dragBendOffset = Math.tanh(rawPull / 1.85) * 1.85;
+            state.yawTarget += dx * 0.0022;
+            state.yawVel = dx * 0.0009;
+            state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0036, -0.48, 0.68);
           } else {
-            state.yaw += dx * 0.0065;
-            state.yawVel = dx * 0.0022;
-            state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.004, -0.45, 0.65);
+            // Q-Bouncy Spring-Driven 360° Orbit + Inertial Tree Sway Coupling!
+            state.yawTarget += dx * 0.0072;
+            state.yawVel = clamp(dx * 0.0028, -0.09, 0.09);
+            state.targetPitchOffset = clamp(state.targetPitchOffset + dy * 0.0045, -0.52, 0.72);
+            state.treeBendVelX = clamp(state.treeBendVelX + dx * 0.045 * state.swayFlexibility, -8.5, 8.5);
+            state.treeWhipVelX = clamp(state.treeWhipVelX + dx * 0.068 * state.swayFlexibility, -11.5, 11.5);
           }
           return;
         }
@@ -4800,8 +5163,8 @@
           const m = hoverHits[0].object.userData.mochiItem;
           if (m !== lastHoveredMochi) {
             lastHoveredMochi = m;
-            m.squishVel -= 2.2 * (0.5 + state.bounciness * 0.6);
-            m.velZ += (Math.random() - 0.5) * 2.6;
+            m.squishVel -= 2.4 * (0.5 + state.bounciness * 0.65);
+            m.velZ += (Math.random() - 0.5) * 2.8 + state.pointerVelX * 0.25;
             SoundEngine.playFoley('celesta', m.hNorm);
           }
         } else {
@@ -4821,15 +5184,30 @@
           if (state.movedDist < 7) {
             pokeMochi(m);
           } else {
-            m.squishVel -= 4.8 * (0.6 + state.bounciness * 0.7);
-            m.velZ += 3.2;
+            m.squishVel -= 5.2 * (0.6 + state.bounciness * 0.75);
+            m.velZ += 3.6;
             SoundEngine.playFoley('bounce', m.hNorm);
           }
           return;
         }
 
+        if (state.isBendingTree) {
+          const releaseSnap = Math.abs(state.dragBendOffset);
+          state.isBendingTree = false;
+          if (releaseSnap > 0.22 && state.movedDist >= 6) {
+            state.treeWhipVelX -= state.dragBendOffset * 4.2;
+            SoundEngine.playFoley('bounce', clamp(releaseSnap * 0.5, 0.2, 0.9));
+            triggerIceRipple(state.dragBendOffset * 0.6, 0);
+          }
+          state.dragBendOffset = 0;
+        }
+
         if (state.isDraggingScene) {
           state.isDraggingScene = false;
+          if (!state.sitPovActive && Math.abs(state.yawVel) > 0.004) {
+            state.yawTarget += state.yawVel * 9.5;
+          }
+
           if (state.movedDist < 6) {
             updateNDC(e.clientX, e.clientY);
             raycaster.setFromCamera(pointerNDC, camera);
@@ -4891,7 +5269,14 @@
       container.addEventListener('wheel', (e) => {
         e.preventDefault();
         wakeUI();
-        CAMERA_LENSES[state.lensIdx].dist = clamp(CAMERA_LENSES[state.lensIdx].dist + e.deltaY * 0.005, 5.0, 16.5);
+        const delta = clamp(e.deltaY, -120, 120);
+        CAMERA_LENSES[state.lensIdx].dist = clamp(CAMERA_LENSES[state.lensIdx].dist + delta * 0.0055, 5.0, 16.5);
+        state.camDistVel += delta * 0.018;
+        state.fovSpringVel += delta * 0.045;
+        state.treeWhipVelX += (Math.random() - 0.5) * 0.8;
+        for (let i = 0; i < mochiItems.length; i += 4) {
+          mochiItems[i].squishVel -= Math.min(1.6, Math.abs(delta) * 0.014);
+        }
       }, { passive: false });
 
       window.addEventListener('keydown', (e) => {
@@ -4929,11 +5314,23 @@
       const clock = new THREE.Clock();
       const dummyObj = new THREE.Object3D();
       const tmpWorldPos = new THREE.Vector3();
+      const swayMeterDotEl = document.getElementById('swayMeterDot');
+      const dockSpatialEl = document.getElementById('spatialControlDock');
+      const dockPaletteEl = document.getElementById('couturePaletteDock');
+      const dockDispenserEl = document.getElementById('dispenserDock');
+
+      // Reusable 2nd-Order Underdamped Spring Integrator for Q-Bouncy Motion
+      function stepSpring(cur, vel, target, stiffness, damping, dt) {
+        const force = -stiffness * (cur - target) - damping * vel;
+        const nextVel = vel + force * dt;
+        const nextCur = cur + nextVel * dt;
+        return [nextCur, nextVel];
+      }
 
       function animate() {
         requestAnimationFrame(animate);
 
-        const dt = Math.min(clock.getDelta(), 0.05);
+        const dt = Math.min(clock.getDelta(), 0.045);
         const elapsed = clock.elapsedTime;
 
         skyUniforms.uTime.value = elapsed;
@@ -4952,10 +5349,11 @@
           }
         }
 
-        // Silky-Smooth Apple Color Interpolation Across Sky, Lake, Foliage, Ribbons, Lights & Jewels
+        // Silky-Smooth Haute Color Interpolation Across Sky, Fog, Lake, Foliage, Ribbons, Lights & Jewels
         const cRate = Math.min(1, dt * 2.8);
         skyUniforms.uTopColor.value.lerp(paletteTargets.skyTop, cRate);
         skyUniforms.uMidColor.value.lerp(paletteTargets.skyMid, cRate);
+        if (scene.fog) scene.fog.color.copy(skyUniforms.uMidColor.value);
         skyUniforms.uAuroraA.value.lerp(paletteTargets.auroraA, cRate);
         skyUniforms.uAuroraB.value.lerp(paletteTargets.auroraB, cRate);
         skyUniforms.uAuroraC.value.lerp(paletteTargets.auroraC, cRate);
@@ -4994,8 +5392,20 @@
         state.auroraBoost = lerp(state.auroraBoost, 0, dt * 1.8);
         skyUniforms.uBoost.value = state.auroraBoost;
 
-        if (!state.isDraggingLever && state.leverPull > 0.002) {
-          updateLeverVisuals(lerp(state.leverPull, 0, Math.min(1, dt * 10)));
+        // Q-Bouncy Spring-Back on Dispenser Pull Lever & Slide-to-Gather Thumb
+        if (!state.isDraggingLever && (state.leverPull > 0.001 || Math.abs(state.leverVel) > 0.01)) {
+          const [lp, lv] = stepSpring(state.leverPull, state.leverVel, 0, 175, 11.5, dt);
+          state.leverVel = lv;
+          updateLeverVisuals(Math.max(0, lp));
+          if (lp < 0 && lv < 0) state.leverVel = -lv * 0.42;
+        }
+        if (!slidingGather && (state.slideGatherPos > 0.2 || Math.abs(state.slideGatherVel) > 0.5)) {
+          const [sp, sv] = stepSpring(state.slideGatherPos, state.slideGatherVel, 0, 190, 12.5, dt);
+          state.slideGatherPos = Math.max(0, sp);
+          state.slideGatherVel = sp < 0 ? -sv * 0.42 : sv;
+          slideThumb.style.transform = `translateX(${state.slideGatherPos.toFixed(1)}px)`;
+          const rectW = Math.max(36, slideTrack.clientWidth - 36);
+          slideFill.style.width = `${clamp((state.slideGatherPos / rectW) * 100, 0, 100).toFixed(1)}%`;
         }
 
         if (state.nozzleVis > 0.01) {
@@ -5010,11 +5420,18 @@
           nozzleGroup.visible = false;
         }
 
-        const mRate = Math.min(1, dt * 4.2);
-        state.heartBlend   = lerp(state.heartBlend,   state.spatialMode === 'heart'   ? 1 : 0, mRate);
-        state.scatterBlend = lerp(state.scatterBlend, state.spatialMode === 'scatter' ? 1 : 0, mRate);
-        state.nebulaBlend  = lerp(state.nebulaBlend,  state.spatialMode === 'nebula'  ? 1 : 0, mRate);
-        state.vortexBlend  = lerp(state.vortexBlend,  state.spatialMode === 'vortex'  ? 1 : 0, mRate);
+        // Q-Bouncy Underdamped Mode Morphing Springs (with subtle elastic silhouette bloom!)
+        const modeStiff = 52 + state.wiggleTempo * 32;
+        const modeDamp = 7.4 - state.bounciness * 2.6;
+        [state.heartBlend, state.heartVel]     = stepSpring(state.heartBlend,   state.heartVel,   state.spatialMode === 'heart'   ? 1 : 0, modeStiff, modeDamp, dt);
+        [state.scatterBlend, state.scatterVel] = stepSpring(state.scatterBlend, state.scatterVel, state.spatialMode === 'scatter' ? 1 : 0, modeStiff, modeDamp, dt);
+        [state.nebulaBlend, state.nebulaVel]   = stepSpring(state.nebulaBlend,  state.nebulaVel,  state.spatialMode === 'nebula'  ? 1 : 0, modeStiff, modeDamp, dt);
+        [state.vortexBlend, state.vortexVel]   = stepSpring(state.vortexBlend,  state.vortexVel,  state.spatialMode === 'vortex'  ? 1 : 0, modeStiff, modeDamp, dt);
+
+        state.heartBlend   = clamp(state.heartBlend,   0, 1.12);
+        state.scatterBlend = clamp(state.scatterBlend, 0, 1.08);
+        state.nebulaBlend  = clamp(state.nebulaBlend,  0, 1.12);
+        state.vortexBlend  = clamp(state.vortexBlend,  0, 1.12);
 
         foliageUniforms.uHeart.value   = state.heartBlend;
         foliageUniforms.uScatter.value = state.scatterBlend;
@@ -5022,40 +5439,32 @@
         foliageUniforms.uVortex.value  = state.vortexBlend;
 
         const nonTree = clamp(state.heartBlend + state.scatterBlend + state.nebulaBlend + state.vortexBlend, 0, 1);
-        ribbonUniformsList[0].uOpacity.value = 0.62 * (1 - nonTree);
-        ribbonUniformsList[1].uOpacity.value = 0.50 * (1 - nonTree);
-        ribbonUniformsList[2].uOpacity.value = 0.44 * (1 - nonTree);
+        ribbonUniformsList[0].uOpacity.value = 0.56 * (1 - nonTree);
+        ribbonUniformsList[1].uOpacity.value = 0.45 * (1 - nonTree);
+        ribbonUniformsList[2].uOpacity.value = 0.38 * (1 - nonTree);
         fairyPearlMat.opacity = (0.72 + 0.22 * Math.sin(elapsed * 3.2)) * (1 - nonTree);
         pedestalGroup.visible = nonTree < 0.65;
         for (let cg = 0; cg < coreGlowSprites.length; cg++) {
           coreGlowSprites[cg].visible = nonTree < 0.7;
         }
 
-        // Morph & Shimmer the 156 Physical 3D Couture Jewel Ornaments
-        for (let j = 0; j < coutureJewels.length; j++) {
-          const jw = coutureJewels[j];
-          const jTarget = jw.treeSlot.clone();
-          if (state.heartBlend > 0.005) jTarget.lerp(jw.heartSlot, state.heartBlend);
-          if (state.scatterBlend > 0.005) jTarget.lerp(jw.scatterSlot, state.scatterBlend);
-          if (state.nebulaBlend > 0.005) jTarget.lerp(jw.nebulaSlot, state.nebulaBlend);
-          if (state.vortexBlend > 0.005) jTarget.lerp(jw.vortexSlot, state.vortexBlend);
-          jw.curPos.lerp(jTarget, Math.min(1, dt * 6.2));
-          jw.holder.position.copy(jw.curPos);
-          jw.holder.position.y += Math.sin(elapsed * 2.0 + jw.phase) * 0.018;
-          if (jw.isDiamond) {
-            jw.holder.rotation.y = elapsed * 0.9 + jw.phase;
-          }
-        }
-
         state.globeAlpha = lerp(state.globeAlpha, state.snowGlobeEnabled ? 0.22 : 0.0, dt * 4);
         snowGlobeMesh.material.opacity = state.globeAlpha;
         if (state.globeAlpha < 0.005 && !state.snowGlobeEnabled) snowGlobeMesh.visible = false;
 
-        state.gatherBlend = lerp(state.gatherBlend, (state.spatialMode === 'tree' && state.gatherActive) ? 1 : 0, dt * 4.5);
+        [state.gatherBlend, state.gatherVel] = stepSpring(
+          state.gatherBlend,
+          state.gatherVel,
+          (state.spatialMode === 'tree' && state.gatherActive) ? 1 : 0,
+          62,
+          7.2,
+          dt
+        );
+        state.gatherBlend = clamp(state.gatherBlend, 0, 1.08);
         partyTableGroup.visible = state.gatherBlend > 0.02;
         partyTableGroup.scale.setScalar(Math.max(0.01, state.gatherBlend));
 
-        // Update Live Gaze-Tracking Black Pupils & Eyelid Blinks on the Shared 3x3 Turntable Atlas!
+        // Update Live Gaze-Tracking Black Pupils & Eyelid Blinks on the Shared 3x3 Turntable Atlas
         state.smoothLookX = lerp(state.smoothLookX, state.pointerNormX, Math.min(1, dt * 8.5));
         state.smoothLookY = lerp(state.smoothLookY, -state.pointerNormY, Math.min(1, dt * 8.5));
 
@@ -5070,30 +5479,204 @@
         }
         updateMochiTurntableAtlas(state.smoothLookX, state.smoothLookY, state.blinkAmount, state.mood, state.glazeEdition, false);
 
-        // Tree Orbit & Camera Framing
+        // Q-Bouncy Orbit, Vertical Pitch & Wheel Zoom Springs
         if (!state.isDraggingScene && !state.draggedMochi && !state.sitPovActive) {
-          state.yawVel = lerp(state.yawVel, 0.0018, dt * 2.2);
-          state.yaw += state.yawVel;
+          state.yawVel = lerp(state.yawVel, 0.0015, dt * 2.0);
+          state.yawTarget += state.yawVel;
         }
-        state.pitchOffset = lerp(state.pitchOffset, state.targetPitchOffset, dt * 5);
+        const orbitStiff = state.isDraggingScene ? 145 : (44 + state.wiggleTempo * 24);
+        const orbitDamp  = state.isDraggingScene ? 16.5 : (6.2 - state.bounciness * 2.2);
+        [state.yaw, state.yawSpringVel] = stepSpring(state.yaw, state.yawSpringVel, state.yawTarget, orbitStiff, orbitDamp, dt);
+
+        if (!state.isDraggingScene) {
+          state.targetPitchOffset = lerp(state.targetPitchOffset, clamp(state.targetPitchOffset, -0.32, 0.48), dt * 3.2);
+        }
+        [state.pitchOffset, state.pitchVel] = stepSpring(
+          state.pitchOffset,
+          state.pitchVel,
+          state.targetPitchOffset,
+          64 + state.wiggleTempo * 28,
+          6.8 - state.bounciness * 2.4,
+          dt
+        );
         worldPivot.rotation.y = state.yaw;
 
-        starGroup.rotation.y = elapsed * 0.78;
+        // =====================================================================
+        // Multi-Order Mouse-Controlled Cantilever Tree Sway Physics!
+        // =====================================================================
+        state.pointerActiveClock = Math.max(0, state.pointerActiveClock - dt);
+        state.pointerVelX = lerp(state.pointerVelX, 0, Math.min(1, dt * 9));
+        state.pointerVelY = lerp(state.pointerVelY, 0, Math.min(1, dt * 9));
+
+        const pointerPresence = smoothstep(0, 0.5, state.pointerActiveClock);
+        const idleBreathSway = Math.sin(elapsed * 0.95) * 0.06;
+        const cursorTargetBendX = state.isBendingTree
+          ? state.dragBendOffset
+          : (state.pointerNormX * 0.92 * state.swayFlexibility * pointerPresence + idleBreathSway);
+        const cursorTargetBendZ = -state.pointerNormY * 0.22 * state.swayFlexibility * pointerPresence;
+
+        const swayStiff = state.isBendingTree ? 165 : (38 + state.wiggleTempo * 42);
+        const swayDamp  = state.isBendingTree ? 15.0 : (5.4 - state.bounciness * 3.1);
+        const prevBendVelX = state.treeBendVelX;
+
+        [state.treeBendX, state.treeBendVelX] = stepSpring(state.treeBendX, state.treeBendVelX, cursorTargetBendX, swayStiff, swayDamp, dt);
+        [state.treeBendZ, state.treeBendVelZ] = stepSpring(state.treeBendZ, state.treeBendVelZ, cursorTargetBendZ, swayStiff * 0.85, swayDamp * 1.15, dt);
+
+        const treeBendAccelX = (state.treeBendVelX - prevBendVelX) / Math.max(0.001, dt);
+
+        // Secondary Crown Whip Mode driven by trunk acceleration for extra jelly snap!
+        const whipTarget = state.isBendingTree ? (state.dragBendOffset * 0.28) : (-treeBendAccelX * 0.012);
+        [state.treeWhipX, state.treeWhipVelX] = stepSpring(
+          state.treeWhipX,
+          state.treeWhipVelX,
+          whipTarget,
+          82 + state.wiggleTempo * 56,
+          6.2 - state.bounciness * 3.2,
+          dt
+        );
+
+        state.treeBendX = clamp(state.treeBendX, -1.95, 1.95);
+        state.treeWhipX = clamp(state.treeWhipX, -1.15, 1.15);
+        state.treeBendZ = clamp(state.treeBendZ, -0.65, 0.65);
+
+        const swayMask = 1.0 - 0.78 * nonTree;
+        const bendWorldX = state.treeBendX * swayMask;
+        const whipWorldX = state.treeWhipX * swayMask;
+        const bendWorldZ = state.treeBendZ * swayMask;
+
+        // Transform Screen-Space Horizontal Sway into treeGroup Local Space regardless of worldPivot Yaw!
+        const cosYaw = Math.cos(state.yaw);
+        const sinYaw = Math.sin(state.yaw);
+        const localBendX = bendWorldX * cosYaw - bendWorldZ * sinYaw;
+        const localBendZ = bendWorldX * sinYaw + bendWorldZ * cosYaw;
+        const localWhipX = whipWorldX * cosYaw;
+        const localWhipZ = whipWorldX * sinYaw;
+
+        foliageUniforms.uBendVec.value.set(localBendX, localBendZ);
+        foliageUniforms.uWhipVec.value.set(localWhipX, localWhipZ);
+        for (let rIdx = 0; rIdx < ribbonUniformsList.length; rIdx++) {
+          ribbonUniformsList[rIdx].uBendVec.value.set(localBendX, localBendZ);
+          ribbonUniformsList[rIdx].uWhipVec.value.set(localWhipX, localWhipZ);
+        }
+        iceUniforms.uSwaySpotX.value = bendWorldX + whipWorldX * 0.5;
+
+        // Live Editorial Sway Telemetry Dot & Subtle Spatial Dock Parallax
+        if (swayMeterDotEl) {
+          const meterPx = clamp((bendWorldX + whipWorldX * 0.65) * 18, -28, 28);
+          swayMeterDotEl.style.transform = `translate(calc(-50% + ${meterPx.toFixed(1)}px), -50%)`;
+        }
+        if (dockSpatialEl && window.innerWidth > 680) {
+          const px = (state.smoothLookX * 3.2).toFixed(2);
+          const py = (-state.smoothLookY * 2.0).toFixed(2);
+          dockSpatialEl.style.transform = `translate3d(calc(-50% + ${px}px), ${py}px, 0)`;
+          if (dockPaletteEl) dockPaletteEl.style.transform = `translate3d(${(state.smoothLookX * -2.2).toFixed(2)}px, calc(-50% + ${py}px), 0)`;
+          if (dockDispenserEl) dockDispenserEl.style.transform = `translate3d(${(state.smoothLookX * -2.2).toFixed(2)}px, calc(-50% + ${py}px), 0)`;
+        }
+
+        const applyLocalCantilever = (outVec, yVal, weight = 1.0) => {
+          const h = clamp((yVal - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.25);
+          const p1 = Math.pow(h, 1.50) * weight;
+          const p2 = Math.pow(h, 2.55) * weight;
+          const dx = localBendX * p1 + localWhipX * p2;
+          const dz = localBendZ * p1 + localWhipZ * p2;
+          outVec.x += dx;
+          outVec.z += dz;
+          outVec.y -= 0.13 * (dx * dx + dz * dz) * h;
+        };
+
+        // Deform Segmented Trunk Smoothly Along Cantilever Curve
+        const trunkPosAttr = trunkGeo.attributes.position;
+        const tArr = trunkPosAttr.array;
+        for (let vi = 0; vi < tArr.length; vi += 3) {
+          const rx = trunkRestPositions[vi];
+          const ry = trunkRestPositions[vi + 1];
+          const rz = trunkRestPositions[vi + 2];
+          const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.1);
+          const p1 = Math.pow(h, 1.50);
+          const p2 = Math.pow(h, 2.55);
+          const dx = localBendX * p1 + localWhipX * p2;
+          const dz = localBendZ * p1 + localWhipZ * p2;
+          tArr[vi]     = rx + dx;
+          tArr[vi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
+          tArr[vi + 2] = rz + dz;
+        }
+        trunkPosAttr.needsUpdate = true;
+
+        // Deform 320 Helical Fairy Pearls & 7 Core Glow Sprites
+        const fpAttr = fairyPearlGeo.attributes.position;
+        const fpArr = fpAttr.array;
+        for (let fi = 0; fi < fpArr.length; fi += 3) {
+          const rx = fairyPearlRestPos[fi];
+          const ry = fairyPearlRestPos[fi + 1];
+          const rz = fairyPearlRestPos[fi + 2];
+          const h = clamp((ry - TREE_BASE_Y) / TREE_HEIGHT, 0.0, 1.15);
+          const p1 = Math.pow(h, 1.50);
+          const p2 = Math.pow(h, 2.55);
+          const dx = localBendX * p1 + localWhipX * p2;
+          const dz = localBendZ * p1 + localWhipZ * p2;
+          fpArr[fi]     = rx + dx;
+          fpArr[fi + 1] = ry - 0.13 * (dx * dx + dz * dz) * h;
+          fpArr[fi + 2] = rz + dz;
+        }
+        fpAttr.needsUpdate = true;
+
+        for (let cg = 0; cg < coreGlowSprites.length; cg++) {
+          const sp = coreGlowSprites[cg];
+          sp.position.set(0, sp.userData.baseY, 0);
+          applyLocalCantilever(sp.position, sp.userData.baseY, 1.0);
+        }
+
+        treeCanopyHitMesh.position.set(localBendX * 0.36, TREE_BASE_Y + TREE_HEIGHT * 0.48, localBendZ * 0.36);
+
+        starGroup.position.set(0, STAR_HOME_Y, 0);
+        applyLocalCantilever(starGroup.position, STAR_HOME_Y, 1.0);
+        const crownSlope = (1.50 * bendWorldX + 2.55 * whipWorldX) / TREE_HEIGHT;
+        starGroup.rotation.set(
+          bendWorldZ * 0.18 * cosYaw - crownSlope * 0.65 * sinYaw,
+          elapsed * 0.78,
+          -crownSlope * 0.65 * cosYaw - bendWorldZ * 0.18 * sinYaw
+        );
         starRingOuter.rotation.x = Math.sin(elapsed * 0.9) * 0.55;
         starRingOuter.rotation.y = elapsed * 1.35;
         starRingInner.rotation.z = -elapsed * 1.65;
-        starHalo.scale.setScalar(2.50 + Math.sin(elapsed * 3.4) * 0.20);
-        starFlareStreak.material.opacity = 0.42 + 0.18 * Math.sin(elapsed * 2.7);
+        starHalo.scale.setScalar(2.45 + Math.sin(elapsed * 3.4) * 0.18);
+        starFlareStreak.material.opacity = 0.38 + 0.16 * Math.sin(elapsed * 2.7);
 
+        // Morph & Sway the 156 Physical 3D Couture Jewel Ornaments
+        for (let j = 0; j < coutureJewels.length; j++) {
+          const jw = coutureJewels[j];
+          const jTarget = jw.treeSlot.clone();
+          if (state.heartBlend > 0.005) jTarget.lerp(jw.heartSlot, state.heartBlend);
+          if (state.scatterBlend > 0.005) jTarget.lerp(jw.scatterSlot, state.scatterBlend);
+          if (state.nebulaBlend > 0.005) jTarget.lerp(jw.nebulaSlot, state.nebulaBlend);
+          if (state.vortexBlend > 0.005) jTarget.lerp(jw.vortexSlot, state.vortexBlend);
+          jw.curPos.lerp(jTarget, Math.min(1, dt * 7.5));
+          jw.holder.position.copy(jw.curPos);
+          applyLocalCantilever(jw.holder.position, jw.curPos.y, 1.0 + 0.08 * jw.curPos.length());
+          jw.holder.position.y += Math.sin(elapsed * 2.0 + jw.phase) * 0.018;
+          if (jw.isDiamond) {
+            jw.holder.rotation.y = elapsed * 0.9 + jw.phase;
+          }
+        }
+
+        // Q-Bouncy Camera Distance, Elevation & FOV Springs
         state.sitPovBlend = lerp(state.sitPovBlend, state.sitPovActive ? 1 : 0, dt * 4.5);
         const lens = CAMERA_LENSES[state.lensIdx] || CAMERA_LENSES[0];
         const portraitBoost = camera.aspect < 0.85 ? 2.4 : 0.0;
-        state.camDistCur = lerp(state.camDistCur, lens.dist + portraitBoost, dt * 4.5);
-        state.camYCur = lerp(state.camYCur, lens.camY + state.pitchOffset * 2.2, dt * 4.5);
-        state.lookYCur = lerp(state.lookYCur, lens.lookY, dt * 4.5);
+
+        [state.camDistCur, state.camDistVel] = stepSpring(state.camDistCur, state.camDistVel, lens.dist + portraitBoost, 68, 7.6, dt);
+        [state.camYCur, state.camYVel]       = stepSpring(state.camYCur, state.camYVel, lens.camY + state.pitchOffset * 2.3, 62, 7.2, dt);
+        [state.lookYCur, state.lookYVel]     = stepSpring(state.lookYCur, state.lookYVel, lens.lookY, 58, 7.4, dt);
+        [state.fovSpringOffset, state.fovSpringVel] = stepSpring(state.fovSpringOffset, state.fovSpringVel, 0, 95, 8.2, dt);
+
+        const targetFov = clamp(44 + state.fovSpringOffset, 38, 52);
+        if (Math.abs(camera.fov - targetFov) > 0.01) {
+          camera.fov = targetFov;
+          camera.updateProjectionMatrix();
+        }
 
         const orbitPos = new THREE.Vector3(0, state.camYCur, state.camDistCur);
-        const orbitLook = new THREE.Vector3(0, state.lookYCur, 0);
+        const orbitLook = new THREE.Vector3(bendWorldX * 0.14, state.lookYCur, 0);
 
         if (state.sitPovBlend > 0.005) {
           const seatAng = state.yaw;
@@ -5113,9 +5696,9 @@
 
         worldPivot.updateMatrixWorld();
 
-        // Update All 64–108 1:1 Mochi Frog Ornaments (360° Turntable Angle + Rheological Squish!)
+        // Update All 64–108 1:1 Mochi Frog Ornaments (360° Turntable + Cantilever Sway + Centrifugal Pendulum!)
         const stiffness = 135 + state.wiggleTempo * 195;
-        const damping = 11.5 - state.bounciness * 7.6;
+        const damping = 10.8 - state.bounciness * 7.2;
         const wiggleFreq = 2.4 + state.wiggleTempo * 3.8;
 
         for (let i = 0; i < mochiItems.length; i++) {
@@ -5127,7 +5710,7 @@
 
           const inPartySeat = (m.index < 12 && state.gatherBlend > 0.01 && partySeats[m.index].occupied);
           if (inPartySeat) {
-            baseSlot = baseSlot.clone().lerp(m.gatherSlot, state.gatherBlend);
+            baseSlot = baseSlot.clone().lerp(m.gatherSlot, clamp(state.gatherBlend, 0, 1));
           }
 
           const targetPos = baseSlot.clone();
@@ -5136,46 +5719,58 @@
           if (state.nebulaBlend > 0.005) targetPos.lerp(m.nebulaSlot, state.nebulaBlend);
           if (state.vortexBlend > 0.005) targetPos.lerp(m.vortexSlot, state.vortexBlend);
 
+          const attachWeight = (inPartySeat || state.nailongPose === 'stack' || state.scatterBlend > 0.5) ? 0.0 : 1.0;
+          if (attachWeight > 0.01) {
+            applyLocalCantilever(targetPos, targetPos.y, attachWeight * (1.0 + 0.06 * Math.hypot(baseSlot.x, baseSlot.z)));
+          }
+
           if (m.flightT < 1.0) {
             m.flightT = Math.min(1.0, m.flightT + dt * 2.4);
             const ft = smoothstep(0, 1, m.flightT);
             m.curPos.lerpVectors(m.flightFrom, targetPos, ft);
             m.curPos.y += Math.sin(ft * Math.PI) * 1.05;
           } else if (m.isDragged) {
-            m.curPos.lerp(m.dragLocalTarget, Math.min(1, dt * 16));
+            m.curPos.lerp(m.dragLocalTarget, Math.min(1, dt * 18));
             const posArr = tetherGeo.attributes.position.array;
             posArr[0] = targetPos.x; posArr[1] = targetPos.y; posArr[2] = targetPos.z;
             posArr[3] = m.curPos.x; posArr[4] = m.curPos.y; posArr[5] = m.curPos.z;
             tetherGeo.attributes.position.needsUpdate = true;
             tetherLine.visible = true;
           } else {
-            m.curPos.lerp(targetPos, Math.min(1, dt * 6.8));
+            m.curPos.lerp(targetPos, Math.min(1, dt * 11.5));
           }
 
           m.hopVel -= 14.5 * m.hopOffset * dt;
-          m.hopVel *= Math.exp(-5.5 * dt);
+          m.hopVel *= Math.exp(-5.2 * dt);
           m.hopOffset += m.hopVel * dt;
 
           m.anchor.position.set(m.curPos.x, m.curPos.y + m.hopOffset, m.curPos.z);
 
+          // Couple Tree Cantilever Acceleration & Slope into Ornament Pendulum Swing & Belly Squish!
+          if (attachWeight > 0.01 && !m.isDragged) {
+            const hGain = 0.25 + 0.95 * Math.pow(m.hNorm, 1.35);
+            m.velZ += (-treeBendAccelX * 0.22 * hGain - crownSlope * 4.5 * hGain) * dt;
+            if (Math.abs(treeBendAccelX) > 3.5) {
+              m.squishVel -= Math.min(2.2, Math.abs(treeBendAccelX) * 0.09 * hGain) * dt * 8.0;
+            }
+          }
+
           // Harmonic Squish & Pendulum Roll Physics
           const sqForce = -stiffness * m.squish - damping * m.squishVel;
           m.squishVel += sqForce * dt;
-          m.squish = clamp(m.squish + m.squishVel * dt, -0.42, 0.48);
+          m.squish = clamp(m.squish + m.squishVel * dt, -0.45, 0.50);
 
-          m.velZ += (-26 * m.angZ - 3.6 * m.velZ) * dt;
-          m.angZ = clamp(m.angZ + m.velZ * dt, -0.58, 0.58);
+          m.velZ += (-28 * m.angZ - (3.3 - state.bounciness * 1.2) * m.velZ) * dt;
+          m.angZ = clamp(m.angZ + m.velZ * dt, -0.68, 0.68);
           m.spinAngle = lerp(m.spinAngle, m.spinTarget, Math.min(1, dt * 6.5));
 
           m.curScale = lerp(m.curScale, m.baseScale, Math.min(1, dt * 6));
           m.rig.root.scale.setScalar(m.curScale);
 
-          // Hide hanging gold thread when seated on mirror lake, stacked, or at party circle
           const hideThread = state.scatterBlend > 0.4 || state.nailongPose === 'stack' || (inPartySeat && state.gatherBlend > 0.4);
           m.rig.clasp.visible = !hideThread;
           m.rig.thread.visible = !hideThread;
 
-          // Billboard faces camera horizontally while preserving pendulum roll!
           tmpWorldPos.copy(m.anchor.position).applyMatrix4(treeGroup.matrixWorld);
           const toCamX = camera.position.x - tmpWorldPos.x;
           const toCamZ = camera.position.z - tmpWorldPos.z;
@@ -5188,23 +5783,21 @@
           const organicRoll = (state.nailongPose === 'hang' && nonTree < 0.3) ? Math.sin(i * 2.1) * 0.05 : 0;
           m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll);
 
-          // Compute Exact 360° Turntable Frame Index [0..8] + Horizontal Mirroring!
           const localOutYaw = Math.atan2(m.curPos.x, m.curPos.z) + (inPartySeat && state.gatherBlend > 0.5 ? Math.PI : 0);
           const frogWorldYaw = localOutYaw + state.yaw + m.spinAngle;
           const fx = Math.sin(frogWorldYaw);
           const fz = Math.cos(frogWorldYaw);
 
-          // Dot with camera direction V = (vx, vz) and screen-right R = (vz, -vx)
           const dotFV = clamp(fx * vx + fz * vz, -1, 1);
           const dotFRight = fx * vz - fz * vx;
-          const angleDeg = Math.acos(clamp(-dotFV, -1, 1)) * (180 / Math.PI); // 0° Back -> 90° Side -> 180° Front
+          const angleDeg = Math.acos(clamp(-dotFV, -1, 1)) * (180 / Math.PI);
 
           const u = m.rig.shaderMat.uniforms;
           u.uAngleIdx.value = clamp(angleDeg / 22.5, 0.0, 8.0);
           u.uFlipX.value = dotFRight < 0 ? 1.0 : 0.0;
           u.uSquish.value = m.squish + Math.sin(elapsed * 2.2 + m.wavePhase) * 0.035;
           u.uSwayPhase.value = elapsed * wiggleFreq + m.wavePhase;
-          u.uWiggleAmp.value = 0.014 + state.wiggleTempo * 0.022 + Math.abs(m.velZ) * 0.008;
+          u.uWiggleAmp.value = 0.015 + state.wiggleTempo * 0.024 + Math.abs(m.velZ) * 0.012;
 
           if (m.mirrorSprite) {
             m.mirrorSprite.position.set(m.curPos.x, m.curPos.y * 0.72, m.curPos.z);
@@ -5226,12 +5819,13 @@
             pc.root.quaternion.slerp(camera.quaternion, Math.min(1, dt * 7));
             pc.curScale = lerp(pc.curScale, 1.32, Math.min(1, dt * 7));
           } else {
-            const localTarget = pc.treeSlot.clone().lerp(pc.nebulaSlot, state.nebulaBlend);
+            const localTarget = pc.treeSlot.clone().lerp(pc.nebulaSlot, clamp(state.nebulaBlend, 0, 1));
+            applyLocalCantilever(localTarget, localTarget.y, 1.0 - clamp(state.nebulaBlend, 0, 1));
             const worldTarget = localTarget.applyMatrix4(worldPivot.matrixWorld);
-            pc.root.position.lerp(worldTarget, Math.min(1, dt * 6));
+            pc.root.position.lerp(worldTarget, Math.min(1, dt * 8));
             dummyObj.position.copy(pc.root.position);
             dummyObj.lookAt(camera.position);
-            pc.root.quaternion.slerp(dummyObj.quaternion, Math.min(1, dt * 6));
+            pc.root.quaternion.slerp(dummyObj.quaternion, Math.min(1, dt * 7));
             const targetSc = state.nebulaBlend > 0.3 ? 0.86 : 0.22;
             pc.curScale = lerp(pc.curScale, targetSc, Math.min(1, dt * 6));
           }
@@ -5240,7 +5834,9 @@
 
         greetingCards3D.forEach((gc, idx) => {
           gc.anchor.visible = nonTree < 0.5;
-          gc.anchor.rotation.z = Math.sin(elapsed * 1.8 + idx) * 0.08;
+          gc.anchor.position.copy(gc.treeSlot);
+          applyLocalCantilever(gc.anchor.position, gc.treeSlot.y, 1.0);
+          gc.anchor.rotation.z = Math.sin(elapsed * 1.8 + idx) * 0.08 - crownSlope * 0.45;
           gc.anchor.rotation.y = Math.atan2(gc.treeSlot.x, gc.treeSlot.z);
         });
 
