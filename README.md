@@ -2,6 +2,9 @@
 
 一棵挂着 64 只麻薯青蛙的 3D 装置艺术页。单文件 HTML，打开就是极光穹顶、镜面湖与星光夜庭。
 
+[![GitHub stars](https://img.shields.io/github/stars/xjsbx8/mochi-tree?style=flat-square&labelColor=0b0b0d&color=e6cfa3)](https://github.com/xjsbx8/mochi-tree/stargazers)
+[![License](https://img.shields.io/badge/license-MIT-e6cfa3?style=flat-square&labelColor=0b0b0d)](LICENSE)
+
 ![MochiTree](docs/cover.jpg)
 
 ## 亮点
@@ -18,6 +21,9 @@
 - 直接用电脑浏览器打开 **https://xjsbx8.github.io/mochi-tree/**（或本地打开 `index.html`）就能玩，不用注册、不装任何东西。
 - 拖动画面转视角，滚轮缩放，点麻薯肚子会陷下去，按住可以拎起来。
 - 手机端 3D 负载较重，建议用电脑看全效果。
+- 喜欢的话，点一下页面右上角那颗星，或仓库右上角的 **Star**——这棵树能不能长到更多人的时间线里，就靠这一下。
+
+如果它让你多停了两秒，欢迎顺手 [点个 Star](https://github.com/xjsbx8/mochi-tree/stargazers)。
 
 ## 运行
 
